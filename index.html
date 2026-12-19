@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sathvik Adusumilli</title>
+<meta name="claude:search" content="A personal portfolio website styled like a game console home screen. Visitors pick a section from a row of illustrated tiles, each in its own art style, and the full-screen artwork, title and buttons change to match, with cards and details below. Sections cover about me, résumé, AI governance projects, work experience, Substack, skills and contact, plus a classic scrolling view.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600;700&family=Orbitron:wght@600;700&family=Oswald:wght@500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/about.jpg">
+<style>
+:root{color-scheme:dark;--bg:#0a0b0f;--ink:#f4f5f8;--mute:#a9afbb;--panel:#16181f;--line:rgba(255,255,255,.12);--accent:#7cc4ff;--s:clamp(76px,6.8vw,96px);--sst:"SST","SST W01 Roman","SST Pro","Hind",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.55 var(--sst);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:var(--accent)}
+img{max-width:100%}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ic{width:24px;height:24px;flex:none}
+.todo{color:var(--mute);border:1px dashed rgba(255,255,255,.28);border-radius:6px;padding:1px 8px;font-size:14px;white-space:nowrap}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(6vw,16px,env(safe-area-inset-left,0px));padding-right:max(6vw,16px,env(safe-area-inset-right,0px))}
+html{scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- Boot: press-to-start screen, then user select (console style) -->
+<style>
+#boot{position:fixed;inset:0;z-index:50;overflow:hidden;background:#000;transition:opacity .6s}
+#boot.gone{opacity:0;pointer-events:none}
+#boot[hidden]{display:none}
+#boot .sky{position:absolute;inset:0;background:linear-gradient(0deg,rgba(120,140,170,.26) 0%,rgba(120,140,170,.14) 10%,rgba(120,140,170,0) 24%),radial-gradient(85% 85% at 14% 0%,#54494a 0%,rgba(66,58,60,.6) 35%,rgba(40,40,48,0) 78%),linear-gradient(115deg,#2c2a30 0%,#23242c 38%,#181c27 70%,#0f1420 100%);opacity:0;animation:bfade 2.4s ease .1s forwards}
+#boot .beam{position:absolute;left:-4%;top:-18%;width:58%;height:125%;background:repeating-linear-gradient(90deg,rgba(255,230,212,0) 0 38px,rgba(255,230,212,.05) 38px 46px,rgba(255,230,212,0) 46px 90px),linear-gradient(90deg,rgba(255,224,205,0) 0%,rgba(255,224,205,.14) 28%,rgba(255,224,205,.22) 46%,rgba(255,224,205,.14) 64%,rgba(255,224,205,0) 100%);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 18%,rgba(0,0,0,.45) 55%,transparent 95%);mask-image:linear-gradient(180deg,#000 0%,#000 18%,rgba(0,0,0,.45) 55%,transparent 95%);transform:rotate(-30deg);transform-origin:30% 0;filter:blur(16px);opacity:0;animation:bfade 3s ease .6s forwards}
+#fx{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:bfade 2.6s ease .4s forwards}
+@keyframes bfade{to{opacity:1}}
+.bst{position:absolute;inset:0;display:grid;place-items:center;text-align:center;transition:opacity .6s ease}
+.bst.bhide{opacity:0;pointer-events:none}
+#boot .glow{position:absolute;left:6%;top:-16%;width:36%;height:38%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,232,215,.34),rgba(255,232,215,0));filter:blur(10px);opacity:0;animation:bfade 3s ease .6s forwards}
+#press .prompt{position:absolute;top:19.5%;left:0;right:0;font-size:clamp(16px,1.45vw,21px);font-weight:300;color:#f2f2f2;padding:0 16px;margin:0;opacity:0;animation:bfade 1s ease 1.9s forwards}
+.emb{position:relative;width:clamp(118px,10.6vw,152px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 0 14px 2px rgba(255,255,255,.55),inset 0 0 12px rgba(255,255,255,.3);opacity:0;animation:bfade 1.1s ease 1.4s forwards,breathe 2.6s ease-in-out 2.5s infinite}
+.emb::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,0) 78%,rgba(255,255,255,.12) 88%,rgba(255,255,255,0) 100%)}
+.emb b{width:53%;aspect-ratio:1;border-radius:50%;background:#fff;color:#1d1f26;display:grid;place-items:center;font-size:clamp(22px,2.05vw,30px);font-weight:700;padding-top:4px}
+.emb i{position:absolute;inset:-3px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);opacity:0;animation:ripple 2.6s ease-out 2.5s infinite}
+@keyframes breathe{50%{box-shadow:0 0 26px 6px rgba(255,255,255,.75),inset 0 0 18px rgba(255,255,255,.42)}}
+@keyframes ripple{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.45);opacity:0}}
+#press.hit .emb{animation:hit .65s ease-out forwards}
+#press.hit .emb b{box-shadow:0 0 70px 24px rgba(255,255,255,.9)}
+@keyframes hit{0%{opacity:1}100%{opacity:1;transform:scale(1.12);box-shadow:0 0 90px 34px rgba(255,255,255,.75)}}
+#users .who{font-size:clamp(18px,2vw,24px);font-weight:300;color:#d9dce3;margin:0 0 30px}
+#users .user{display:grid;justify-items:center;gap:14px;padding:18px 28px;border-radius:20px}
+#users .big{width:clamp(120px,14vw,160px);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #fff,0 18px 50px rgba(0,0,0,.6)}
+#users .nm{font-size:clamp(22px,2.6vw,30px);font-weight:500}
+#users .hint{margin-top:30px;color:var(--mute);font-size:16px}
+</style>
+<div id="boot" hidden>
+  <div class="sky"></div><div class="beam"></div><div class="glow"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="bst" id="press" role="button" tabindex="0" aria-label="Start">
+    <p class="prompt" id="prompt">Press any key or click to start.</p>
+    <div class="emb"><i></i><i></i><b>SA</b></div>
+  </div>
+  <div class="bst bhide" id="users">
+    <div>
+      <p class="who">Welcome. Who's visiting today?</p>
+      <button class="user" data-act="start" aria-label="Enter Sathvik's site">
+        <img class="big" src="img/avatar-l.jpg" alt="Sathvik Adusumilli">
+        <span class="nm">Sathvik Adusumilli</span>
+      </button>
+      <p class="hint">Press Enter or click to continue</p>
+    </div>
+  </div>
+</div>
+
+<!-- Home screen -->
+<style>
+.home{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;background:#07080b}
+.bgs,.bg,.shade{position:absolute;inset:0}
+.bg{opacity:0;transition:opacity .7s ease;overflow:hidden}
+.bg.on{opacity:1}
+.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;transform:scale(1.05);transition:transform 9s ease-out}
+.bg.on img{transform:scale(1)}
+.bg[data-k=skills] img{image-rendering:pixelated}
+.bg[data-k=resume] img{object-position:70% 50%}
+.bg.ra img{inset:0 var(--ro) 0 auto;width:auto;max-width:none;height:100%;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%);mask-image:linear-gradient(90deg,transparent,#000 28%)}
+.bg[data-k=about]{--ro:-14%}.bg[data-k=projects]{--ro:-12%}.bg[data-k=work]{--ro:-26%}
+@media(max-width:820px){.bg.ra img{inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:none;mask-image:none}.bg[data-k=about] img{object-position:100% 50%}.bg[data-k=projects] img{object-position:30% 50%}.bg[data-k=work] img{object-position:28% 30%}}
+.shade{background:linear-gradient(90deg,rgba(8,9,12,.9) 0%,rgba(8,9,12,.55) 40%,rgba(8,9,12,0) 70%),linear-gradient(0deg,rgba(10,11,15,1) 0%,rgba(10,11,15,0) 44%),linear-gradient(180deg,rgba(8,9,12,.72) 0%,rgba(8,9,12,0) 24%)}
+.top{position:absolute;inset:0 0 auto 0;z-index:6;display:flex;align-items:center;gap:12px;padding:18px max(4vw,16px) 0}
+.tabs{display:flex;gap:clamp(16px,3vw,44px)}
+.tabs button{font-size:clamp(19px,2.1vw,28px);font-weight:400;color:rgba(255,255,255,.55);padding:6px 2px}
+.tabs button.on{color:#fff;font-weight:600}
+.tabs button{white-space:nowrap}
+@media(max-width:520px){.tabs{gap:12px}.tabs button{font-size:15px}.tools{gap:0}.ib{width:40px;height:40px}.ib .ic{width:23px;height:23px}.av{width:36px;height:36px}}
+.tools{margin-left:auto;display:flex;align-items:center;gap:clamp(4px,1.6vw,26px)}
+.ib{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.ib .ic{width:27px;height:27px}
+.ib:hover{background:rgba(255,255,255,.14)}
+.av{width:44px;height:44px;border-radius:50%;position:relative;flex:none;padding:0;cursor:pointer}
+.av:hover img,.av[aria-expanded=true] img{box-shadow:0 0 0 3px #fff}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.av::after{content:"";position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#2fd46b;border:2px solid #0a0b0f}
+.clock{font-size:clamp(18px,1.9vw,27px);font-weight:300;margin-left:clamp(4px,1.5vw,24px);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.clock{display:none}}
+</style>
+<main class="home" id="home">
+  <div class="bgs" id="bgs"></div>
+  <div class="shade"></div>
+
+  <header class="top">
+    <nav class="tabs" aria-label="View">
+      <button class="on" data-act="tab" data-v="home" id="tab-home">Stylized View</button>
+      <button data-act="tab" data-v="classic" id="tab-classic">Classic View</button>
+    </nav>
+    <div class="tools">
+      <button class="ib" data-act="search" aria-label="Search the site" id="btn-search"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.6 15.6l5.4 5.4"/></svg></button>
+      <button class="ib" data-act="settings" aria-label="Settings and controls" id="btn-settings"><svg class="ic" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" fill-rule="evenodd" d="M9.83 3.89 L10.15 0.95 L13.85 0.95 L14.17 3.89 L16.20 4.73 L18.50 2.88 L21.12 5.50 L19.27 7.80 L20.11 9.83 L23.05 10.15 L23.05 13.85 L20.11 14.17 L19.27 16.20 L21.12 18.50 L18.50 21.12 L16.20 19.27 L14.17 20.11 L13.85 23.05 L10.15 23.05 L9.83 20.11 L7.80 19.27 L5.50 21.12 L2.88 18.50 L4.73 16.20 L3.89 14.17 L0.95 13.85 L0.95 10.15 L3.89 9.83 L4.73 7.80 L2.88 5.50 L5.50 2.88 L7.80 4.73Z M12 8.4a3.6 3.6 0 1 0 0.001 0Z"/></svg></button>
+      <button class="av" data-act="profile" id="btn-profile" aria-label="Profile menu" aria-haspopup="menu" aria-expanded="false"><img src="img/avatar.jpg" alt=""></button>
+      <span class="clock" id="clock"></span>
+    </div>
+  </header>
+
+  <style>
+  .row{position:absolute;top:clamp(76px,10vh,104px);left:0;right:0;z-index:5;display:flex;align-items:flex-start;gap:10px;padding:10px max(4vw,16px) 26px;overflow-x:auto;scrollbar-width:none}
+  .row::-webkit-scrollbar{display:none}
+  .slot{position:relative;flex:none}
+  .tile{display:block;position:relative;width:var(--s);height:var(--s);border-radius:14px;overflow:hidden;background:#1b1d24 center/cover no-repeat;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:width .22s ease,height .22s ease,box-shadow .22s}
+  .tile .tw{position:absolute;z-index:1;left:8px;right:8px;bottom:7px;font:600 14px/1.1 var(--sst);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+  .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 30%,rgba(0,0,0,0) 48%,rgba(0,0,0,.82));pointer-events:none}
+  .tile:hover{box-shadow:0 10px 26px rgba(0,0,0,.6)}
+  .slot.on .tile{width:calc(var(--s)*1.62);height:calc(var(--s)*1.62);outline:3px solid #fff;outline-offset:4px;box-shadow:0 16px 40px rgba(0,0,0,.65)}
+  .slot.on .tile .tw{font-size:clamp(16px,1.4vw,19px);bottom:10px;left:11px}
+  .lab{position:absolute;left:calc(100% + 18px);top:calc(var(--s) + 14px);white-space:nowrap;font-size:clamp(19px,2vw,27px);font-weight:300;display:none;align-items:center;gap:10px;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+  .slot.on .lab{display:flex}
+  .tile.lib{background:rgba(30,32,40,.88);display:grid;place-items:center}
+  .tile.lib::after{display:none}
+  .tile.lib .ic{width:44%;height:44%;color:#fff}
+  </style>
+  <div class="row" id="row" role="tablist" aria-label="Sections"></div>
+
+  <style>
+  .stage{position:absolute;left:max(6vw,16px);right:max(4vw,16px);bottom:clamp(150px,22vh,230px);z-index:4;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+  .hero{max-width:min(640px,100%)}
+  .hero.in{animation:rise .45s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}}
+  .tag{display:inline-block;border:1.5px solid rgba(255,255,255,.85);border-radius:3px;padding:3px 10px 1px;font-size:14px;font-weight:500}
+  .title{font-size:clamp(38px,4.8vw,56px);font-weight:300;line-height:1.05;margin:16px 0 10px}
+  .t-resume{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.01em}
+  .t-projects{font-family:Orbitron,var(--sst);font-weight:600;color:#e6fdff;text-shadow:0 0 18px rgba(63,208,255,.75)}
+  .t-work{font-family:Oswald,Impact,var(--sst);font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#ffe2c2}
+  .t-substack{font-style:italic;font-weight:400;color:#ffb8d6}
+  .t-skills{font-family:"Press Start 2P",monospace;font-size:clamp(26px,3vw,38px);line-height:1.3;color:#ffd166;text-shadow:4px 4px 0 #3b2a6a}
+  .t-contact{font-weight:600;text-shadow:0 6px 0 rgba(4,19,29,.45)}
+  .sub{font-size:clamp(17px,1.6vw,21px);font-weight:300;color:#e3e6ec;margin:0;max-width:54ch;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  .acts{display:flex;gap:14px;margin-top:26px;align-items:center}
+  .play{display:inline-grid;place-items:center;min-width:clamp(180px,17vw,230px);height:56px;padding:4px 28px 0;border-radius:28px;background:rgba(255,255,255,.15);color:#fff;font-size:20px;font-weight:600;text-decoration:none;transition:background .15s,color .15s}
+  .play:hover,.play:focus-visible{background:#fff;color:#111}
+  .play[aria-disabled=true]{opacity:.6;cursor:default}
+  .play[aria-disabled=true]:hover{background:rgba(255,255,255,.15);color:#fff}
+  .more{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;transition:background .15s,color .15s}
+  .more:hover,.more:focus-visible{background:#fff;color:#111}
+  .chips{display:flex;gap:12px;flex-wrap:wrap}
+  .chip{display:flex;align-items:center;gap:9px;background:rgba(10,11,15,.75);border:1px solid var(--line);border-radius:12px;padding:10px 16px 8px;font-size:17px;font-weight:600}
+  .chip .ic{width:20px;height:20px;margin-top:-2px}
+  </style>
+  <div class="stage">
+    <section class="hero" id="hero" aria-live="polite"></section>
+    <div class="chips" id="chips"></div>
+  </div>
+</main>
+
+<!-- Cards that peek up from below, like a game hub -->
+<style>
+.cardsWrap{position:relative;z-index:7;margin-top:-118px}
+.cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(6vw,16px);padding:6px max(6vw,16px) 14px;scrollbar-width:thin}
+.card{flex:0 0 clamp(250px,26vw,330px);scroll-snap-align:start;min-height:168px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;text-align:left;padding:20px 22px;border-radius:16px;background:rgba(24,26,34,.95);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .15s,background .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);background:rgba(36,39,50,.98)}
+.card .ic{width:30px;height:30px;color:#fff}
+.card .k{font-size:14px;color:var(--mute);font-weight:500}
+.card .t{font-size:clamp(19px,1.6vw,22px);font-weight:600;line-height:1.2;margin:2px 0 4px}
+.card .b{font-size:15px;color:#c8ccd5;line-height:1.4}
+.downHint{display:flex;justify-content:center;padding:4px 0 0;color:var(--mute);font-size:14px;gap:6px;align-items:center}
+</style>
+<div class="cardsWrap" id="cardsWrap">
+  <div class="cards" id="cards" aria-label="Highlights"></div>
+  <div class="downHint"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:18px;height:18px"><path d="M6 9l6 6 6-6"/></svg>Scroll or press ↓ for details</div>
+</div>
+
+<!-- Details for the selected section -->
+<style>
+#detail{max-width:1240px;margin:0 auto}
+.dh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px}
+.dh h2{font-size:clamp(32px,4vw,48px);font-weight:300;line-height:1.05;margin:0}
+.dh .play{height:48px;min-width:0;font-size:17px}
+.lead{font-size:clamp(20px,1.9vw,24px);font-weight:300;line-height:1.45;margin:0 0 18px;max-width:60ch}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.photo{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:36px}
+.pillar{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;border-top:4px solid var(--c)}
+.pillar h3{margin:0 0 8px;font-size:21px;font-weight:600;line-height:1.25}
+.pillar ul{margin:0;padding-left:18px;color:#cfd3db}
+.pillar li{margin-bottom:6px}
+.off{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.off b{font-weight:600;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.box{background:var(--panel);border-radius:16px;padding:24px;border:1px solid var(--line);display:flex;flex-direction:column}
+.box h3{font-size:22px;font-weight:600;margin:10px 0 2px;line-height:1.25}
+.box .meta{color:var(--mute);font-size:15px;margin-bottom:12px}
+.box ul{margin:0 0 14px;padding-left:18px;color:#cfd3db}
+.box li{margin-bottom:6px}
+.nums{display:flex;gap:24px;margin:4px 0 16px;flex-wrap:wrap}
+.nums div{display:grid}
+.nums b{font-size:34px;font-weight:600;line-height:1.1;color:#fff}
+.nums span{font-size:14px;color:var(--mute)}
+.pill{display:inline-block;align-self:flex-start;font-size:13px;font-weight:600;border-radius:999px;padding:3px 11px 1px;background:color-mix(in srgb,var(--c,#7cc4ff) 22%,transparent);color:var(--c,#7cc4ff)}
+.lnk{font-weight:600;text-decoration:none}
+.lnk:hover{text-decoration:underline}
+.tl{display:grid}
+.tli{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:22px;padding:24px 0;border-bottom:1px solid var(--line)}
+.tli:first-child{padding-top:0}
+@media(max-width:640px){.tli{grid-template-columns:minmax(0,1fr);gap:6px}}
+.tli .when{color:var(--mute);font-size:15px;font-weight:500}
+.tli h3{margin:6px 0 0;font-size:22px;font-weight:600;line-height:1.25}
+.tli .org{color:#cfd3db;margin:2px 0 8px}
+.tli ul{margin:0;padding-left:20px;color:#cfd3db}
+.tli li{margin-bottom:4px}
+.rs{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 28px}
+.rs>h3{font-size:15px;color:var(--mute);margin:0;padding-top:24px;border-top:1px solid var(--line);font-weight:600}
+.rs>div{padding-top:22px;border-top:1px solid var(--line)}
+.rs>h3:first-of-type,.rs>h3:first-of-type+div{border-top:0;padding-top:0}
+@media(max-width:640px){.rs{grid-template-columns:minmax(0,1fr)}.rs>div{border-top:0;padding-top:4px}}
+.rs .it{margin-bottom:16px}
+.rs .it b{font-size:18px;font-weight:600}
+.rs .it .m{color:var(--mute);font-size:15px}
+.rs ul{margin:6px 0 0;padding-left:20px;color:#cfd3db}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:rgba(255,255,255,.08);border-radius:999px;padding:6px 14px 4px;font-size:15px}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.sg .box h3{margin:0 0 12px}
+.big{display:grid;gap:14px}
+.bigrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.bigrow .ic{width:30px;height:30px}
+.bigrow .lbl{font-size:14px;color:var(--mute);font-weight:500}
+.bigrow .val{font-size:clamp(19px,1.9vw,23px);font-weight:600;overflow-wrap:anywhere}
+.bigrow .end{margin-left:auto}
+.note{font-size:14px;color:var(--mute);margin-top:22px}
+</style>
+<section class="band" id="detail" aria-live="polite"></section>
+
+<!-- Classic view -->
+<style>
+#classic{display:none;max-width:1100px;margin:0 auto}
+body.classic #home,body.classic #cardsWrap,body.classic #detail{display:none}
+body.classic #classic{display:block}
+.cTop{position:sticky;top:0;z-index:8;background:rgba(10,11,15,.94);border-bottom:1px solid var(--line)}
+.cTop .in{display:flex;align-items:center;gap:14px;max-width:1100px;margin:0 auto;padding:12px max(4vw,16px)}
+.cTop img{width:36px;height:36px;border-radius:50%}
+.cTop b{font-size:18px;font-weight:600}
+.cTop .play{height:44px;min-width:0;font-size:15px;margin-left:auto;padding:3px 20px 0}
+.cNav{display:flex;gap:6px;overflow-x:auto;max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 10px}
+.cNav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:6px 12px 4px;border-radius:999px;background:rgba(255,255,255,.07)}
+.cNav a:hover{background:rgba(255,255,255,.16)}
+.cSec{padding-block:clamp(32px,4vw,56px);border-bottom:1px solid var(--line)}
+.cSec>h2{font-size:clamp(30px,3.6vw,42px);font-weight:300;margin:0 0 22px;line-height:1.05}
+</style>
+<div id="classic">
+  <div class="cTop">
+    <div class="in"><img src="img/avatar.jpg" alt=""><b>Sathvik Adusumilli</b><button class="play" data-act="tab" data-v="home">Stylized View</button></div>
+    <nav class="cNav" id="cNav" aria-label="Sections"></nav>
+  </div>
+  <div class="band" id="cBody" style="padding-top:12px"></div>
+</div>
+
+<!-- Footer -->
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+footer button{color:var(--accent);font-weight:600;padding:0}
+</style>
+<footer class="band" style="padding-block:28px">
+  <span>© 2026 Sathvik Adusumilli · Austin, TX</span>
+  <span>Tile artwork is original illustration made for this site.</span>
+  <button data-act="top">Back to top ↑</button>
+</footer>
+
+<!-- Overlays -->
+<style>
+.ov{position:fixed;inset:0;z-index:40;background:rgba(5,6,9,.8);display:none;justify-items:center;align-items:start;padding:12vh 16px 16px;overflow:auto}
+.ov.open{display:grid}
+.panel{width:min(640px,100%);background:#171920;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.panel h2{margin:0 0 14px;font-size:24px;font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.panel input[type=search]{width:100%;font:inherit;font-size:18px;color:#fff;background:#0f1116;border:1px solid var(--line);border-radius:12px;padding:12px 16px;height:52px}
+.res{display:grid;gap:6px;margin-top:14px;max-height:50vh;overflow:auto}
+.res button{display:flex;gap:14px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px}
+.res button:hover,.res button:focus-visible{background:rgba(255,255,255,.08)}
+.res .mini{width:48px;height:48px;border-radius:10px;background:#222 center/cover;flex:none}
+.res small{display:block;color:var(--mute);font-size:14px}
+.keys{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin:0 0 18px}
+.keys kbd{font:inherit;font-weight:600;background:#262a35;border-radius:6px;padding:3px 9px 1px;text-align:center}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.opt input{width:22px;height:22px;accent-color:#fff}
+.sbtn{height:44px;padding:3px 18px 0;border-radius:22px;background:rgba(255,255,255,.12);font-weight:600}
+.sbtn:hover,.sbtn:focus-visible{background:#fff;color:#111}
+#menu{position:fixed;z-index:45;display:none;background:#1b1e26;border:1px solid var(--line);border-radius:14px;padding:6px;min-width:230px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#menu.open{display:grid}
+#menu button{text-align:left;padding:12px 14px 10px;border-radius:10px;font-weight:500}
+#menu button:hover,#menu button:focus-visible{background:#fff;color:#111}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;background:#fff;color:#111;font-weight:600;border-radius:999px;padding:10px 20px 8px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.show{opacity:1}
+</style>
+<div class="ov" id="ov-search" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="panel">
+    <h2>Search <button class="ib" data-act="close" aria-label="Close search">✕</button></h2>
+    <input type="search" id="q" placeholder="Search projects, work, skills…" autocomplete="off">
+    <div class="res" id="res"></div>
+  </div>
+</div>
+<div class="ov" id="ov-settings" role="dialog" aria-modal="true" aria-label="Settings">
+  <div class="panel">
+    <h2>Settings <button class="ib" data-act="close" aria-label="Close settings">✕</button></h2>
+    <div class="keys">
+      <kbd>← →</kbd><span>Move between sections</span>
+      <kbd>Enter</kbd><span>Open the highlighted section</span>
+      <kbd>↓ ↑</kbd><span>Go to details, or back to the menu</span>
+      <kbd>/</kbd><span>Search</span>
+      <kbd>Esc</kbd><span>Close a menu</span>
+    </div>
+    <label class="opt" for="snd"><span>Menu sounds</span><input type="checkbox" id="snd"></label>
+    <div class="opt"><span>Full screen</span><button class="sbtn" data-act="fs">Enter full screen</button></div>
+    <div class="opt"><span>Prefer a plain page?</span><button class="sbtn" data-act="tab" data-v="classic">Classic view</button></div>
+  </div>
+</div>
+<div class="ov" id="ov-honors" role="dialog" aria-modal="true" aria-label="Honors">
+  <div class="panel">
+    <h2><span class="h2t"><svg class="ic" style="color:#ffd166" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2.5h10v2h3.2v2.2a4.3 4.3 0 0 1-3.9 4.3A5.2 5.2 0 0 1 13 14.6V17h3.2v2.2H7.8V17H11v-2.4A5.2 5.2 0 0 1 7.7 11a4.3 4.3 0 0 1-3.9-4.3V4.5H7zM5.6 6.3v.4a2.6 2.6 0 0 0 1.4 2.3V6.3zm12.8 0H17V9a2.6 2.6 0 0 0 1.4-2.3z"/><rect x="6.5" y="19.8" width="11" height="2" rx=".6"/></svg>Honors</span> <button class="ib" data-act="close" aria-label="Close honors">✕</button></h2>
+    <div class="hon" id="honList"></div>
+  </div>
+</div>
+<div id="menu" role="menu">
+  <button role="menuitem" data-act="detail">Open details</button>
+  <button role="menuitem" data-act="copy">Copy link to this section</button>
+  <button role="menuitem" data-act="tab" data-v="classic">Classic view</button>
+  <button role="menuitem" data-act="fs">Full screen</button>
+</div>
+<style>
+#pmenu{position:fixed;z-index:46;top:72px;right:max(4vw,16px);width:min(440px,calc(100vw - 32px));display:none;background:rgba(74,78,96,.94);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:8px 0 10px;box-shadow:0 24px 60px rgba(0,0,0,.55);color:#fff}
+#pmenu.open{display:block;animation:drop .18s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+#pmenu .who{display:flex;align-items:center;gap:12px;padding:10px 22px 12px;font-size:18px;color:#e6e8ee}
+#pmenu .who img{width:36px;height:36px;border-radius:50%}
+#pmenu .it{display:flex;align-items:center;gap:16px;width:calc(100% - 12px);margin:0 6px;padding:14px 16px 12px;border-radius:10px;text-align:left;font-size:clamp(18px,1.6vw,21px);border:2px solid transparent;position:relative}
+#pmenu .it+.it::before{content:"";position:absolute;left:62px;right:16px;top:-1px;height:1px;background:rgba(255,255,255,.14)}
+#pmenu .it:hover,#pmenu .it:focus-visible{border-color:rgba(255,255,255,.9);background:rgba(255,255,255,.08);outline:none}
+#pmenu .it:hover::before,#pmenu .it:focus-visible::before,#pmenu .it:hover+.it::before,#pmenu .it:focus-visible+.it::before{display:none}
+#pmenu .it .ic{width:26px;height:26px;margin-top:-3px}
+#pmenu .it small{display:block;font-size:14px;color:#c9ccd6;margin-top:1px}
+#pmenu .st{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:16px;color:#e6e8ee}
+#pmenu .tc{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:17px;color:#e6e8ee}
+#pmenu .tb{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffd0cc,#e0646a 70%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+#pmenu .tb .ic{width:17px;height:17px;margin:0;color:#fff}
+.hon{display:grid;gap:4px;margin-top:6px}
+.hon div{display:flex;align-items:center;gap:16px;padding:14px 10px;border-top:1px solid var(--line)}
+.hon div:first-child{border-top:0}
+.hon .tb2{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff1b8,#d9a441 65%,#a8741f);box-shadow:0 0 16px rgba(255,209,102,.35)}
+.hon .tb2 .ic{width:24px;height:24px;color:#4a2e0c}
+.hon b{display:block;font-size:18px;font-weight:600}
+.hon small{color:var(--mute);font-size:14px}
+.panel h2 .h2t{display:flex;align-items:center;gap:10px}
+#pmenu .st::before{content:"";width:12px;height:12px;border-radius:50%;background:#2fd46b;margin-top:-2px}
+</style>
+<div id="pmenu" role="menu" aria-label="Profile">
+  <div class="who"><img src="img/avatar.jpg" alt="">Sathvik Adusumilli</div>
+  <button class="it" role="menuitem" data-act="status"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><circle cx="10" cy="7.5" r="4"/><path d="M2.5 20c.8-4.3 3.8-6.5 7.5-6.5 1.6 0 3 .4 4.2 1.2A5 5 0 0 0 13 20z"/><circle cx="18" cy="18" r="3.2"/></svg><span>Online Status<small>Austin, TX</small></span><span class="st">Online</span></button>
+  <button class="it" role="menuitem" data-act="pick" data-v="about"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor"/><circle cx="9" cy="10.5" r="1.4" fill="#4a4e60"/><circle cx="15" cy="10.5" r="1.4" fill="#4a4e60"/><path d="M8.5 14.5q3.5 3 7 0" fill="none" stroke="#4a4e60" stroke-width="1.8" stroke-linecap="round"/></svg><span>Profile<small>About Me</small></span></button>
+  <button class="it" role="menuitem" data-act="honors"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2.5h10v2h3.2v2.2a4.3 4.3 0 0 1-3.9 4.3A5.2 5.2 0 0 1 13 14.6V17h3.2v2.2H7.8V17H11v-2.4A5.2 5.2 0 0 1 7.7 11a4.3 4.3 0 0 1-3.9-4.3V4.5H7zM5.6 6.3v.4a2.6 2.6 0 0 0 1.4 2.3V6.3zm12.8 0H17V9a2.6 2.6 0 0 0 1.4-2.3z"/><rect x="6.5" y="19.8" width="11" height="2" rx=".6"/></svg><span>Honors<small>Awards and distinctions</small></span><span class="tc"><span class="tb"><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2.5h10v2h3.2v2.2a4.3 4.3 0 0 1-3.9 4.3A5.2 5.2 0 0 1 13 14.6V17h3.2v2.2H7.8V17H11v-2.4A5.2 5.2 0 0 1 7.7 11a4.3 4.3 0 0 1-3.9-4.3V4.5H7zM5.6 6.3v.4a2.6 2.6 0 0 0 1.4 2.3V6.3zm12.8 0H17V9a2.6 2.6 0 0 0 1.4-2.3z"/><rect x="6.5" y="19.8" width="11" height="2" rx=".6"/></svg></span><span id="honCount">4</span></span></button>
+  <button class="it" role="menuitem" data-act="logout"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V9a5 5 0 0 1 10 0v2"/><path d="M14 17h7M18 14l3 3-3 3"/></svg><span>Log Out</span></button>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Links ---------- */
+const L = {
+  email: 'satadu@utexas.edu',
+  phone: '(214) 897-7441', tel: '+12148977441',
+  linkedin: 'https://www.linkedin.com/in/sathvikadusumilli/',
+  tulj: 'https://www.texasulj.org/',
+  tuljPod: 'https://open.spotify.com/show/4ifaSO1qEZSLylWmen3uW7',
+  substack: ''   // add the Substack URL here, e.g. https://yourname.substack.com
+};
+
+const ICONS = {
+  me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.6-4 4.6-6 8-6s6.4 2 8 6"/>',
+  doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+  chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5v3.5M12 2.5v3.5M15 2.5v3.5M9 18v3.5M12 18v3.5M15 18v3.5M2.5 9H6M2.5 12H6M2.5 15H6M18 9h3.5M18 12h3.5M18 15h3.5"/><path d="M10 10h4v4h-4z"/>',
+  cols:'<path d="M3 9l9-5 9 5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/>',
+  pen:'<path d="M20 4C13 5 8.5 9 6.5 16L5 20l4-1.5C16 16 19.5 11 20 4z"/><path d="M6.5 16l6-6"/>',
+  heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>',
+  pulse:'<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',
+  nodes:'<circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="10" cy="18" r="2.2"/><path d="M8.2 6.4l7.6 1.2M16.6 9.8l-5.2 6.4M6.8 8.1l2.4 7.7"/>',
+  plane:'<path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13L21 3"/>',
+  grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+  dots:'<circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/>',
+  in:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
+  star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+  scale:'<path d="M12 3v18M7 21h10M4 7h16M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/>',
+  cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>',
+  phone:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+  trophy:'<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 14v4M8 21h8M9 18h6"/>'
+};
+const icon = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
+const ext = (u, label, todo) => u ? `<a class="lnk" href="${u}" target="_blank" rel="noopener">${label} ↗</a>` : `<span class="todo">${todo} to add</span>`;
+const ul = a => `<ul>${a.map(p=>`<li>${p}</li>`).join('')}</ul>`;
+const C = { ai:'#7cc4ff', policy:'#f5b971', health:'#7fe0b0', lead:'#d8a6ff', service:'#ff9eb5' };
+
+/* ---------- Content (résumé + LinkedIn) ---------- */
+const PROJ = [
+  { name:'Evolution of Moral Beliefs Encoded in LLMs, 2023–2026', org:'University-funded AI governance research · UT Austin, College of Liberal Arts', when:'Aug 2026 – present', tag:'AI alignment research', c:C.ai, ic:'chip',
+    nums:[['28','LLMs evaluated'],['1,300+','moral dilemmas'],['6','statistical measures']],
+    pts:['Co-author of university-funded research on how the moral beliefs encoded in LLMs changed from 2023 to 2026','Administer 1,300+ low- and high-ambiguity moral dilemmas, measuring responses across six statistical measures','Evaluate moral alignment changes in 28 open- and closed-source LLMs over three years to judge how well current alignment works and to inform alignment, governance and policymaking'] },
+  { name:'AI Governance Framework for Health Systems', org:'Year-long capstone · Austin AI Alignment (A3)', when:'Oct 2026 – spring 2027', tag:'AI governance · healthcare', c:C.health, ic:'pulse',
+    nums:[['2','risk frameworks applied'],['Year-long','capstone']],
+    pts:['Building a scaling organizational framework and recommendations for health systems to implement AI risk management frameworks such as the NIST AI RMF and ISO/IEC/IEEE 24748-7000','Addresses HIPAA and medical ethics concerns specific to healthcare, so AI can grow sustainably inside a system able to govern it','Will be presented at a seminar at the end of the school year and taken to health systems to improve their operations'] },
+  { name:'The CLD Podcast', org:'Founder · Center for Law and Democracy', when:'Sept 2026 – present', tag:'Public policy · media', c:C.policy, ic:'mic',
+    nums:[['Founder','of the podcast'],['15+','scholars and judges researched']],
+    pts:[`Founded CLD's podcast, developing its organizational structure, business model, content strategy and branding`,'Designed operational workflows, social media strategy, distribution channels and KPI-tracking frameworks','Researched and evaluated the work of 15+ international professors, constitutional scholars and judges'] }
+];
+const XP = [
+  { role:'AI Governance and Policy Fellow', org:'Austin AI Alignment (A3) · Austin, TX', when:'Oct 2026 – present', tag:'AI governance', c:C.ai,
+    pts:['Collect and organize data from 100+ LLM growth metrics and AI research articles for governance framework training','Research the 17 current federal AI policy proposals, and the forces behind current AI events, to understand where AI development is heading','Capstone: a year-long framework helping health systems implement AI risk management standards while meeting HIPAA and medical ethics needs'] },
+  { role:'Undergraduate Fellow', org:'Center for Law and Democracy (CLD) · Austin, TX · Hybrid', when:'Sept 2026 – present', tag:'Public policy', c:C.policy,
+    pts:[`One of 7 fellows selected to establish growth initiatives and support the Center's mission of bipartisan engagement with democratic institutions`,`Founded CLD's podcast, developing its organizational structure, business model, content strategy and branding`,'Designed operational workflows, social media strategies, distribution channels and KPI-tracking frameworks','Researched and critically evaluated the work of 15+ international professors, constitutional scholars and judges'] },
+  { role:'AI Governance Research Co-Author', org:'The University of Texas at Austin, College of Liberal Arts', when:'Aug 2026 – present', tag:'AI research', c:C.ai,
+    pts:['University-funded study: Evolution of Moral Beliefs Encoded in LLMs, 2023–2026','Administer 1,300+ moral dilemmas to 28 open- and closed-source LLMs, measured across six statistical measures'] },
+  { role:'Editorial Board · Print Journal Editor · Creatives Editor', org:'Texas Undergraduate Law Journal (TULJ)', when:'June 2026 – present', tag:'Law · editing', c:C.policy, link:[[L.tulj,'Visit TULJ'],[L.tuljPod,'Listen to Law Law Land']],
+    pts:['Edited a piece for the upcoming Fall 2026 print edition (forthcoming)',`Work with writers to revise and edit legally focused long-form research for the print journal, through three editorial rounds, checking accuracy and Bluebook citations`,`As a board member: review applications, interview and select TULJ's candidates, and lead initiatives to grow TULJ's reach`,'As a Creatives Editor: ideate, produce, edit and publish legally focused podcast episodes and short-form content weekly, growing online engagement 1,100%+'] },
+  { role:'Staff Editor', org:'Texas Undergraduate Law Journal (TULJ)', when:'Dec 2025 – June 2026', tag:'Law · editing', c:C.policy, link:[[L.tulj+'blog','TULJ Online Blog']],
+    pts:['Worked with writers to revise and edit legally focused articles for the TULJ Online Blog'] },
+  { role:'Workflow Optimization Auditor and Medicare Liaison', org:'Methodist Rehabilitation Hospital, with Dr. Doppalapudi · Dallas, TX · Seasonal, remote', when:'May 2025 – Sept 2026', tag:'Healthcare', c:C.health,
+    pts:['Recovered $25K+ in missing revenue by auditing payments across the clinic and resolving Medicare billing issues','Used AI alongside industry-standard management software to identify and track center-wide problems and implement solutions','Managed the needs of 80+ patients monthly and worked with physicians and administrators to streamline workflows'] },
+  { role:'Club Secretary', org:'UT Racquetball Club · UT RecSports', when:'Oct 2025 – present', tag:'Leadership', c:C.lead,
+    pts:[`Organize and run the Longhorn Open, Texas's largest racquetball tournament (150+ players), generating $23,000+ to fund team travel to National Championships in Raleigh, NC and Minneapolis, MN`,'Manage team finances, travel logistics, event scheduling and competition planning for a growing roster of athletes','Lead marketing and community outreach, driving a 533% increase in club membership'] },
+  { role:`Alzheimer's Volunteer`, org:'Brain Exercise Initiative', when:'Aug 2026 – present', tag:'Service', c:C.service,
+    pts:[`Work with a team of volunteers serving 10 senior care centers and 300+ Alzheimer's patients`,'Support cognitive stimulation and patient engagement through research-backed brain exercise activities'] },
+  { role:'Business Team Lead', org:'BBQ Robotics, FIRST Team 2714 · Dallas, TX', when:'June 2022 – July 2024', tag:'Leadership', c:C.lead,
+    pts:['Co-led a 26-person robotics team to consecutive World Championships and ran events to grow FIRST engagement','Handled account reconciliation and secured $30,000+ in team funding from 12+ companies, including Microsoft','Organized 10+ STEM workshops reaching 3,000+ students and founded six robotics teams across DFW and India'] },
+  { role:'Instructor', org:'Wize Computing Academy · Part-time', when:'May 2022 – Aug 2023', tag:'Teaching', c:C.lead,
+    pts:['Taught fundamental engineering and coding to students from Pre-K to 7th grade','Designed curriculum at every level, from basic block coding to complex robotics','Tracked student growth and kept in close contact with parents'] },
+  { role:'Founder', org:'SAT Tutoring', when:'2021', tag:'Teaching', c:C.lead,
+    pts:['Ran an SAT tutoring service that helped students raise their scores by 300+ points through personalized sessions'] }
+];
+const SK = [
+  { g:'AI governance and compliance', c:C.ai, items:['NIST AI RMF','ISO/IEC/IEEE 24748-7000','ISO/IEC 42001','OECD AI Principles','IEEE 7000','AI governance, risk and compliance (GRC)','AI for compliance workflows'] },
+  { g:'Research and policy analysis', c:C.policy, items:['LLM evaluation and alignment metrics','Federal AI policy analysis','Legal research and analysis','Bluebook citation','Long-form editing'] },
+  { g:'Healthcare systems', c:C.health, items:['Medicare billing and auditing','Workflow optimization','HIPAA and medical ethics','AdvancedMD','Patient trend analysis'] },
+  { g:'Leadership and operations', c:'#ffd166', items:['Project management','Team leadership','Event planning','Nonprofit financial management','Competency-based interviewing','STEM instruction'] },
+  { g:'Media and communications', c:C.lead, items:['Podcast production','Short-form content','Social media strategy','Riverside Studio','CapCut','Adobe Creative Suite','Canva'] },
+  { g:'Software', c:'#cfd3db', items:['Agentic-assisted coding and workflow optimization','Python and Java (basic)','R','Microsoft Office and Access','Google Suite'] }
+];
+const HON = [
+  ['National Merit Finalist Scholar','National Merit Scholarship Corporation · Aug 2024'],
+  ['Degree of Premier Distinction','National Speech and Debate Association · Aug 2024'],
+  ['Founders Scholar Award','Indiana University · Spring 2025'],
+  ['Hutton Honors College','Indiana University · Sept 2024 – May 2025']
+];
+const FUN = ['Dallas Mavericks','Nietzschean philosophy','Settlers of Catan','Call of Duty: Black Ops III','AI safety and alignment'];
+const RES_XP = [0,1,3,5,6,8];
+
+const S = [
+  { id:'about', ra:true, name:'About Me', tile:'about-t', bg:'about', tc:'t-about', tag:'About me',
+    title:`Hi, I'm Sathvik.`,
+    sub:'Government student at UT Austin focused on AI governance: how AI should be governed in public policy, in systems of government and in healthcare.',
+    primary:{ label:'About me' },
+    chips:[['cap','UT Austin · Class of 2028'],['chip','AI governance']],
+    cards:[
+      { ic:'chip', k:'Research', t:'How LLMs’ moral beliefs change', b:'Co-authoring a study of 28 models, 2023–2026', go:'projects' },
+      { ic:'scale', k:'Fellowship', t:'AI Governance and Policy Fellow', b:'Austin AI Alignment (A3)', go:'work' },
+      { ic:'cols', k:'Public policy', t:'CLD fellow and TULJ editor', b:'Bipartisan engagement and legal scholarship', go:'work' },
+      { ic:'pulse', k:'Healthcare', t:'AI governance for health systems', b:'Capstone plus hospital operations experience', go:'projects' }
+    ],
+    body:()=>`<div class="two"><div>
+      <p class="lead">I'm Sathvik Adusumilli, a Government major at UT Austin, minoring in Economics, Politics and Philosophy. I work where AI meets public policy.</p>
+      <p>My focus is AI governance: how AI systems should be evaluated, regulated and deployed responsibly. I'm co-authoring university-funded research on how the moral beliefs encoded in 28 LLMs shifted from 2023 to 2026, and I'm an AI Governance and Policy Fellow with Austin AI Alignment, where my year-long capstone helps health systems put AI risk frameworks like the NIST AI RMF into practice.</p>
+      <p>The healthcare side comes from experience. As a workflow optimization auditor and Medicare liaison at Methodist Rehabilitation Hospital with Dr. Doppalapudi, I recovered $25K+ in missing revenue and used AI tools to track center-wide problems, and saw what it takes for new technology to work inside a real health system.</p>
+    </div><figure class="photo"><img src="img/about-bg.jpg" alt="Sathvik smiling beside a lake among sand dunes" loading="lazy"></figure></div>
+    <div class="pillars">
+      <div class="pillar" style="--c:${C.ai}"><h3>AI governance and alignment</h3>${ul(['Co-author of a longitudinal study of moral alignment in 28 LLMs','Researching the 17 current federal AI policy proposals at A3','Working knowledge of NIST AI RMF, ISO/IEC 42001, ISO/IEC/IEEE 24748-7000 and the OECD AI Principles'])}</div>
+      <div class="pillar" style="--c:${C.policy}"><h3>Public policy and government</h3>${ul(['Government major at UT Austin','1 of 7 undergraduate fellows at the Center for Law and Democracy; founded its podcast','Editorial board and Print Journal Editor at the Texas Undergraduate Law Journal'])}</div>
+      <div class="pillar" style="--c:${C.health}"><h3>AI in healthcare systems</h3>${ul(['Medicare liaison and workflow auditor with Dr. Doppalapudi; $25K+ recovered','Capstone: an AI governance framework for health systems that addresses HIPAA and medical ethics','Volunteer with the Brain Exercise Initiative'])}</div>
+    </div>
+    <div class="off"><b>Off the clock</b><div class="tags">${FUN.map(f=>`<span>${f}</span>`).join('')}</div></div>` },
+
+  { id:'resume', name:'Résumé', tile:'resume-t', bg:'resume-bg', tc:'t-resume', tag:'Résumé',
+    title:'Résumé', sub:'Government major at UT Austin. AI governance research, policy fellowships and leadership, all on one page.',
+    primary:{ label:'View résumé' },
+    chips:[['cap','Class of 2028'],['star','3.7 GPA']],
+    cards:[
+      { ic:'cap', k:'Education', t:'University of Texas at Austin', b:'BA in Government, minor in Economics, Politics and Philosophy', go:'detail' },
+      { ic:'chip', k:'Research', t:'Moral beliefs in LLMs', b:'Plus a health-system AI governance capstone', go:'projects' },
+      { ic:'cols', k:'Experience', t:'A3, CLD, TULJ, Methodist', b:'AI governance, policy, law and healthcare', go:'work' },
+      { ic:'trophy', k:'Honors', t:'National Merit Finalist', b:'Plus NSDA Premier Distinction and IU Founders Scholar', go:'detail' }
+    ],
+    body:()=>`<div class="rs">
+      <h3>Education</h3><div><div class="it"><b>University of Texas at Austin</b><div>Bachelor of Arts, Government · Minor in Economics, Politics and Philosophy</div><div class="m">Expected May 2028 · GPA 3.7</div></div><div class="it"><b>Indiana University, Hutton Honors College</b><div class="m">Sept 2024 – May 2025</div></div></div>
+      <h3>Research and projects</h3><div>${PROJ.map(p=>`<div class="it"><b>${p.name}</b><div class="m">${p.org} · ${p.when}</div>${ul(p.pts)}</div>`).join('')}</div>
+      <h3>Experience</h3><div>${RES_XP.map(i=>XP[i]).map(x=>`<div class="it"><b>${x.role}</b><div class="m">${x.org} · ${x.when}</div>${ul(x.pts)}</div>`).join('')}<p class="m" style="color:var(--mute)">More roles in Work.</p></div>
+      <h3>Honors</h3><div>${HON.map(([a,b])=>`<div class="it"><b>${a}</b><div class="m">${b}</div></div>`).join('')}</div>
+      <h3>Skills</h3><div><div class="tags">${SK.flatMap(s=>s.items).map(i=>`<span>${i}</span>`).join('')}</div></div>
+      <h3>Eligibility</h3><div>US citizen; eligible to work in the U.S. with no restrictions</div>
+    </div>` },
+
+  { id:'projects', ra:true, name:'Projects', tile:'projects-t', bg:'projects-bg', tc:'t-projects', tag:'AI and governance',
+    title:'Projects', sub:'Research and policy work on AI alignment and governance, from how LLMs’ moral beliefs change to governing AI in health systems.',
+    primary:{ label:'See projects' },
+    chips:[['chip','28 LLMs evaluated'],['scale','1,300+ dilemmas']],
+    cards: PROJ.map(p=>({ ic:p.ic, k:p.tag, t:p.name, b:p.org, go:'detail' })),
+    body:()=>`<div class="grid">${PROJ.map(p=>`<article class="box" style="--c:${p.c}"><span class="pill">${p.tag}</span><h3>${p.name}</h3><div class="meta">${p.org} · ${p.when}</div><div class="nums">${p.nums.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>${ul(p.pts)}</article>`).join('')}</div>` },
+
+  { id:'work', ra:true, name:'Work', tile:'work-t', bg:'work-bg', tc:'t-work', tag:'Experience',
+    title:'Work', sub:'AI governance at A3 and UT, public policy and law at CLD and TULJ, healthcare operations with Dr. Doppalapudi, and leadership from robotics to racquetball.',
+    primary:{ label:'View experience' },
+    chips:[['cols','1 of 7 CLD fellows'],['pulse','$25K+ recovered']],
+    cards: [0,1,3,5].map(i=>XP[i]).map(x=>({ ic: x.c===C.health?'pulse':x.c===C.ai?'chip':'cols', k:x.tag, t:x.role, b:x.org.split(' · ')[0], go:'detail' })),
+    body:()=>`<div class="tl">${XP.map(x=>`<div class="tli" style="--c:${x.c}"><div><div class="when">${x.when}</div><span class="pill" style="margin-top:8px">${x.tag}</span></div><div><h3>${x.role}</h3><div class="org">${x.org}</div>${ul(x.pts)}${x.link?`<div style="display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px">${x.link.map(([u,t])=>ext(u,t,'')).join('')}</div>`:''}</div></div>`).join('')}</div>` },
+
+  { id:'substack', name:'Substack', tile:'substack-t', bg:'substack', tc:'t-substack', tag:'Writing',
+    title:'Substack', sub:'My writing, published on Substack.',
+    primary:{ label:'Read on Substack', href:()=>L.substack },
+    chips:[['pen','Newsletter']],
+    cards:[
+      { ic:'pen', k:'Newsletter', t:'Read and subscribe', b: L.substack ? 'Open Substack' : 'Link coming soon', href: L.substack || null },
+      { ic:'scale', k:'Coming soon', t:'TULJ Fall 2026 print edition', b:'Includes a piece I edited · texasulj.org', href:L.tulj },
+      { ic:'mic', k:'Podcast', t:'Law Law Land', b:'TULJ’s podcast on Spotify', href:L.tuljPod }
+    ],
+    body:()=>`<div class="grid">
+      <article class="box" style="--c:${C.service}"><span class="pill">Newsletter</span><h3>My Substack</h3><p style="color:#cfd3db">Subscribe to get new posts by email.</p>${ext(L.substack,'Read on Substack','Substack link')}</article>
+      <article class="box" style="--c:${C.policy}"><span class="pill">Editing</span><h3>Texas Undergraduate Law Journal</h3><p style="color:#cfd3db">I edit legally focused long-form research for the print journal, including a piece in the upcoming Fall 2026 edition, and produce weekly legal podcast episodes and short-form content.</p><div style="display:flex;flex-wrap:wrap;gap:8px 20px">${ext(L.tulj,'Visit TULJ','')}${ext(L.tuljPod,'Listen to Law Law Land','')}</div></article>
+    </div>` },
+
+  { id:'skills', name:'Skills', tile:'skills-t', bg:'skills', tc:'t-skills', tag:'Skill tree',
+    title:'Skills', sub:'AI governance frameworks, policy research, healthcare systems and the tools I build with.',
+    primary:{ label:'See skills' },
+    chips:[['chip','5 AI governance standards']],
+    cards: SK.slice(0,4).map(s=>({ ic:'nodes', k:'Skill area', t:s.g, b:s.items.slice(0,3).join(' · '), go:'detail' })),
+    body:()=>`<div class="sg">${SK.map(s=>`<div class="box" style="--c:${s.c}"><h3 style="color:${s.c}">${s.g}</h3><div class="tags">${s.items.map(i=>`<span>${i}</span>`).join('')}</div></div>`).join('')}</div>` },
+
+  { id:'contact', name:'Contact', tile:'contact-t', bg:'contact', tc:'t-contact', tag:'Contact',
+    title:`Let's talk.`, sub:`Whether it's a project, an opportunity, a question or just to say hi, I'd love to hear from you. My inbox is always open.`,
+    primary:{ label:'Email me', href:()=>`mailto:${L.email}` },
+    chips:[['mail', L.email]],
+    cards:[
+      { ic:'mail', k:'Email', t:L.email, b:'Say hello about anything', href:`mailto:${L.email}` },
+      { ic:'phone', k:'Phone', t:L.phone, b:'Call or text anytime', href:`tel:${L.tel}` },
+      { ic:'in', k:'LinkedIn', t:'sathvikadusumilli', b:'Connect and follow along', href:L.linkedin },
+      { ic:'pen', k:'Substack', t:'Read my writing', b: L.substack ? 'Open Substack' : 'Link coming soon', href: L.substack || null }
+    ],
+    body:()=>`<p class="lead">I'm always happy to connect, whether you want to collaborate, talk about AI governance, policy or healthcare, swap book recommendations or argue about the Mavericks. Reach out any way you like and I'll get back to you.</p><div class="big">
+      <div class="bigrow">${icon('mail')}<div><div class="lbl">Email</div><div class="val">${L.email}</div></div><a class="play end" href="mailto:${L.email}" style="height:46px;min-width:0;font-size:16px">Email</a></div>
+      <div class="bigrow">${icon('phone')}<div><div class="lbl">Phone</div><div class="val">${L.phone}</div></div><a class="play end" href="tel:${L.tel}" style="height:46px;min-width:0;font-size:16px">Call</a></div>
+      <div class="bigrow">${icon('in')}<div><div class="lbl">LinkedIn</div><div class="val">linkedin.com/in/sathvikadusumilli</div></div><a class="play end" href="${L.linkedin}" target="_blank" rel="noopener" style="height:46px;min-width:0;font-size:16px">Open</a></div>
+      <div class="bigrow">${icon('pen')}<div><div class="lbl">Substack</div><div class="val">${ext(L.substack,'Read and subscribe','Substack link')}</div></div></div>
+      <div class="bigrow">${icon('cols')}<div><div class="lbl">Based in</div><div class="val">Austin, TX</div></div></div>
+    </div>` }
+];
+
+/* ---------- Render ---------- */
+const row = $('#row'), bgs = $('#bgs'), hero = $('#hero'), chips = $('#chips'), cards = $('#cards'), detail = $('#detail');
+
+row.innerHTML = S.map((s,i)=>`<div class="slot" id="slot-${s.id}"><button class="tile" role="tab" data-act="tile" data-v="${i}" aria-label="${s.name}" style="background-image:url(img/${s.tile}.jpg)"><span class="tw">${s.name}</span></button><span class="lab">${s.name}</span></div>`).join('')
+  + `<div class="slot"><button class="tile lib" data-act="search" aria-label="All sections">${icon('grid')}</button></div>`;
+bgs.innerHTML = S.map((s,i)=>`<div class="bg${s.ra?' ra':''}" id="bg-${s.id}" data-k="${s.id}"><img src="img/${s.bg}.jpg" alt="" ${i?'loading="lazy"':''} decoding="async"></div>`).join('');
+
+const prim = (s, cls='play') => {
+  if (s.primary.href) {
+    const u = s.primary.href();
+    const ext = u.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"';
+    return u ? `<a class="${cls}" href="${u}"${ext}>${s.primary.label}</a>`
+             : `<span class="${cls}" aria-disabled="true" title="Link coming soon">${s.primary.label}</span>`;
+  }
+  return `<button class="${cls}" data-act="detail">${s.primary.label}</button>`;
+};
+const cardHtml = c => {
+  const inner = `${icon(c.ic)}<div><div class="k">${c.k}</div><div class="t">${c.t}</div><div class="b">${c.b}</div></div>`;
+  if (c.href) return `<a class="card" href="${c.href}"${/^(mailto|tel):/.test(c.href)?'':' target="_blank" rel="noopener"'}>${inner}</a>`;
+  if (c.go) return `<button class="card" data-act="${c.go==='detail'?'detail':'go'}" data-v="${c.go}">${inner}</button>`;
+  return `<div class="card">${inner}</div>`;
+};
+
+let cur = 0;
+function select(i, o = {}) {
+  i = Math.max(0, Math.min(S.length - 1, i));
+  const s = S[i];
+  cur = i;
+  document.querySelectorAll('.slot').forEach(el => el.classList.toggle('on', el.id === 'slot-' + s.id));
+  document.querySelectorAll('.tile[role=tab]').forEach((t,k)=>t.setAttribute('aria-selected', k===i));
+  document.querySelectorAll('.bg').forEach(el => el.classList.toggle('on', el.id === 'bg-' + s.id));
+  const im = $('#bg-' + s.id + ' img'); if (im) im.loading = 'eager';
+  hero.innerHTML = `<span class="tag">${s.tag}</span><h1 class="title ${s.tc}">${s.title}</h1><p class="sub">${s.sub}</p><div class="acts">${prim(s)}<button class="more" data-act="more" aria-label="More options" aria-haspopup="menu">${icon('dots')}</button></div>`;
+  hero.classList.remove('in'); void hero.offsetWidth; hero.classList.add('in');
+  chips.innerHTML = s.chips.map(([ic,t])=>`<span class="chip">${icon(ic)}${t}</span>`).join('');
+  cards.innerHTML = s.cards.map(cardHtml).join('');
+  cards.scrollLeft = 0;
+  detail.innerHTML = `<div class="dh"><h2>${s.name}</h2>${s.primary.href ? prim(s) : ''}</div>${s.body()}`;
+  const slot = $('#slot-' + s.id);
+  row.scrollTo({ left: Math.max(0, slot.offsetLeft - 60), behavior: reduce || o.instant ? 'auto' : 'smooth' });
+  if (!o.noHash && !document.body.classList.contains('classic') && location.hash !== '#' + s.id) location.hash = s.id;
+}
+
+/* Honors (profile menu) */
+const TROPHY = `<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2.5h10v2h3.2v2.2a4.3 4.3 0 0 1-3.9 4.3A5.2 5.2 0 0 1 13 14.6V17h3.2v2.2H7.8V17H11v-2.4A5.2 5.2 0 0 1 7.7 11a4.3 4.3 0 0 1-3.9-4.3V4.5H7zM5.6 6.3v.4a2.6 2.6 0 0 0 1.4 2.3V6.3zm12.8 0H17V9a2.6 2.6 0 0 0 1.4-2.3z"/><rect x="6.5" y="19.8" width="11" height="2" rx=".6"/></svg>`;
+$('#honList').innerHTML = HON.map(([a,b])=>`<div><span class="tb2">${TROPHY}</span><span><b>${a}</b><small>${b}</small></span></div>`).join('');
+$('#honCount').textContent = HON.length;
+
+/* Classic view */
+$('#cNav').innerHTML = S.map(s=>`<a href="#c-${s.id}" data-act="cjump" data-v="${s.id}">${s.name}</a>`).join('');
+$('#cBody').innerHTML = S.map(s=>`<section class="cSec" id="c-${s.id}"><h2>${s.id==='about'?`Hi, I'm Sathvik.`:s.name}</h2>${s.body()}</section>`).join('');
+
+function setMode(m) {
+  const c = m === 'classic';
+  document.body.classList.toggle('classic', c);
+  $('#tab-home').classList.toggle('on', !c); $('#tab-classic').classList.toggle('on', c);
+  closeAll();
+  window.scrollTo(0, 0);
+  const h = c ? 'classic' : S[cur].id;
+  if (location.hash !== '#' + h) location.hash = h;
+}
+
+/* Overlays, menu, toast */
+const menu = $('#menu');
+const pmenu = $('#pmenu');
+function closePm() { pmenu.classList.remove('open'); $('#btn-profile').setAttribute('aria-expanded','false'); }
+function closeAll() { document.querySelectorAll('.ov.open').forEach(o=>o.classList.remove('open')); menu.classList.remove('open'); closePm(); }
+function openOv(n) { closeAll(); $('#ov-' + n).classList.add('open'); if (n === 'search') { $('#q').value=''; renderRes(''); setTimeout(()=>$('#q').focus(), 30); } else $('#ov-' + n).querySelector('button,input').focus(); }
+let tt;
+function toast(m) { const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'), 1800); }
+function toDetail() { closeAll(); detail.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+
+function renderRes(q) {
+  q = q.trim().toLowerCase();
+  const items = [];
+  S.forEach(s => {
+    items.push({ id:s.id, s, t:s.name, d:s.sub, top:true });
+    s.cards.forEach(c => items.push({ id:s.id, s, t:c.t, d:`${s.name} · ${c.k}` }));
+  });
+  PROJ.forEach(p => items.push({ id:'projects', s:S[2], t:p.name, d:`Projects · ${p.org}` }));
+  XP.forEach(x => items.push({ id:'work', s:S[3], t:x.role, d:`Work · ${x.org}` }));
+  SK.forEach(k => items.push({ id:'skills', s:S[5], t:k.g, d:`Skills · ${k.items.join(', ')}` }));
+  const seen = new Set();
+  const hits = items.filter(it => q ? (it.t + ' ' + it.d).toLowerCase().includes(q) : it.top)
+    .filter(it => { const k = it.id + it.t; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 14);
+  $('#res').innerHTML = hits.length
+    ? hits.map(it=>`<button data-act="pick" data-v="${it.id}"><span class="mini" style="background-image:url(img/${it.s.tile}.jpg)"></span><span>${it.t}<small>${it.d}</small></span></button>`).join('')
+    : `<p style="color:var(--mute);margin:8px 4px">No matches.</p>`;
+}
+$('#q').addEventListener('input', e => renderRes(e.target.value));
+
+/* Sound */
+let ac;
+const snd = $('#snd');
+try { snd.checked = localStorage.getItem('sa-snd') === '1'; } catch (e) {}
+snd.addEventListener('change', () => { try { localStorage.setItem('sa-snd', snd.checked ? '1' : '0'); } catch (e) {} tick(); });
+function tick(f = 880) {
+  if (!snd.checked) return;
+  try {
+    ac = ac || new AudioContext();
+    const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime;
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(.07, n + .01); g.gain.exponentialRampToValueAtTime(.0001, n + .12);
+    o.connect(g).connect(ac.destination); o.start(n); o.stop(n + .14);
+  } catch (e) {}
+}
+
+function fullscreen() {
+  closeAll();
+  try {
+    const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    p && p.catch && p.catch(() => toast(`Full screen isn't available here`));
+  } catch (e) { toast(`Full screen isn't available here`); }
+}
+
+/* Boot screen: particles, press to start, then user select */
+const boot = $('#boot');
+let booted = false, stage = 'press', fxRaf = 0, chimeCtx;
+function chime() {
+  try {
+    chimeCtx = chimeCtx || new AudioContext();
+    const n = chimeCtx.currentTime;
+    [[523.25,0],[783.99,.09]].forEach(([f,d]) => {
+      const o = chimeCtx.createOscillator(), g = chimeCtx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, n + d); g.gain.exponentialRampToValueAtTime(.06, n + d + .02); g.gain.exponentialRampToValueAtTime(.0001, n + d + 1.1);
+      o.connect(g).connect(chimeCtx.destination); o.start(n + d); o.stop(n + d + 1.2);
+    });
+  } catch (e) {}
+}
+let fxSized = false;
+function sprite(rgb, hard) {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  if (hard) { g.addColorStop(0, `rgba(${rgb},1)`); g.addColorStop(.25, `rgba(${rgb},.9)`); g.addColorStop(.45, `rgba(${rgb},.25)`); g.addColorStop(1, `rgba(${rgb},0)`); }
+  else { g.addColorStop(0, `rgba(${rgb},.55)`); g.addColorStop(.55, `rgba(${rgb},.38)`); g.addColorStop(.8, `rgba(${rgb},.22)`); g.addColorStop(1, `rgba(${rgb},0)`); }
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c;
+}
+const SPR = { wh: sprite('255,255,255', 1), gh: sprite('255,214,150', 1), gs: sprite('255,196,128', 0), ps: sprite('255,222,190', 0) };
+function startFx() {
+  const cv = $('#fx'), cx = cv.getContext('2d');
+  let w, h;
+  const size = () => { const r = Math.min(devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * r; cv.height = h * r; cx.setTransform(r, 0, 0, r, 0, 0); };
+  size(); if (!fxSized) { fxSized = true; addEventListener('resize', () => { if (!booted) size(); }); }
+  const R = Math.random, P = [];
+  const add = (n, f) => { for (let i = 0; i < n; i++) P.push(f()); };
+  // far: tiny sharp specks that twinkle
+  const gs = () => (R() + R() + R() - 1.5) / 1.5;
+  const pos = () => { const q = R(); if (q < .38) return [ .24 + gs() * .2, .8 + gs() * .17 ]; if (q < .72) return [ .83 + gs() * .17, .42 + gs() * .2 ]; return [R(), R()]; };
+  const mk = o => { const [x, y] = pos(); return Object.assign({ x, y }, o); };
+  add(110, () => mk({ z:R() * .3, r:.45 + R() * .9, a:.3 + R() * .65, s:R() < .5 ? SPR.wh : SPR.gh, k:4, tw:1 }));
+  // mid: small warm glints
+  add(38, () => mk({ z:.35 + R() * .3, r:1.2 + R() * 2, a:.3 + R() * .45, s:SPR.gh, k:4, tw:.5 }));
+  // near: big soft out-of-focus bokeh, mostly low and to the left
+  add(11, () => mk({ z:.75 + R() * .25, r:5 + R() * 9, a:.12 + R() * .2, s:R() < .8 ? SPR.gs : SPR.ps, k:2.2, tw:.15 }));
+  P.forEach(p => { p.ph = R() * 6.283; p.sp = .3 + R() * .9; });
+  let t0 = performance.now();
+  const beam = (x, y) => { const d = (x * .9 + y * .42 - .2); return Math.exp(-((d / .16) ** 2)) * (1.2 - y * .6); };
+  const draw = now => {
+    const t = (now - t0) / 1000;
+    cx.clearRect(0, 0, w, h);
+    cx.globalCompositeOperation = 'lighter';
+    for (const p of P) {
+      const par = .35 + p.z;
+      p.x += (.000045 + Math.sin(t * .23 + p.ph) * .00003) * par;
+      p.y += (-.000028 + Math.cos(t * .19 + p.ph) * .000022) * par;
+      if (p.x > 1.06) p.x = -.06; if (p.x < -.06) p.x = 1.06; if (p.y < -.06) p.y = 1.06; if (p.y > 1.06) p.y = -.06;
+      const tw = 1 - p.tw * (.5 + .5 * Math.sin(t * 2.2 * p.sp + p.ph));
+      const lit = .55 + 1.2 * beam(p.x, p.y);
+      const al = Math.min(1, p.a * tw * lit);
+      if (al < .02) continue;
+      const rr = p.r * p.k;
+      cx.globalAlpha = al;
+      cx.drawImage(p.s, p.x * w - rr, p.y * h - rr, rr * 2, rr * 2);
+    }
+    cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
+    if (!reduce && !booted) fxRaf = requestAnimationFrame(draw);
+  };
+  fxRaf = requestAnimationFrame(draw);
+}
+function pressStart() {
+  if (stage !== 'press') return;
+  stage = 'users';
+  chime();
+  $('#press').classList.add('hit');
+  setTimeout(() => { $('#press').classList.add('bhide'); $('#users').classList.remove('bhide'); const u = $('#users .user'); u && u.focus({ preventScroll:true }); }, reduce ? 0 : 650);
+}
+function closeBoot() {
+  if (booted) return;
+  booted = true; cancelAnimationFrame(fxRaf);
+  boot.classList.add('gone'); setTimeout(()=>boot.hidden = true, 650);
+  const t = row.querySelector('.slot.on .tile'); t && t.focus({ preventScroll:true }); tick(660);
+}
+if (matchMedia('(pointer: coarse)').matches) $('#prompt').textContent = 'Tap anywhere to start.';
+$('#press').addEventListener('pointerdown', pressStart);
+function logOut() {
+  closeAll(); tick(440);
+  cancelAnimationFrame(fxRaf);
+  booted = false; stage = 'press';
+  $('#press').classList.remove('hit', 'bhide'); $('#users').classList.add('bhide');
+  boot.hidden = false; boot.querySelectorAll('.sky,.beam,.glow,#fx,.prompt,.emb,.emb i').forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }); boot.classList.remove('gone');
+  if (document.body.classList.contains('classic')) setMode('home');
+  window.scrollTo(0, 0); select(0, { instant:true });
+  startFx(); $('#press').focus({ preventScroll:true });
+}
+
+/* Clicks */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act]');
+  if (!t) { if (!e.target.closest('#menu')) menu.classList.remove('open'); if (!e.target.closest('#pmenu')) closePm(); if (e.target.classList.contains('ov')) closeAll(); return; }
+  const a = t.dataset.act, v = t.dataset.v;
+  if (a !== 'more') menu.classList.remove('open');
+  if (a !== 'profile' && a !== 'status') closePm();
+  if (a === 'start') closeBoot();
+  else if (a === 'tile') { const i = +v; if (i === cur) toDetail(); else { select(i); tick(); } }
+  else if (a === 'go') { select(S.findIndex(s=>s.id===v)); tick(); toDetail(); }
+  else if (a === 'pick') { closeAll(); if (document.body.classList.contains('classic')) setMode('home'); select(S.findIndex(s=>s.id===v)); window.scrollTo({ top:0, behavior: reduce?'auto':'smooth' }); tick(); }
+  else if (a === 'profile') { const o = !pmenu.classList.contains('open'); closeAll(); if (o) { pmenu.classList.add('open'); t.setAttribute('aria-expanded','true'); pmenu.querySelector('.it').focus(); tick(); } }
+  else if (a === 'status') toast('Online · Austin, TX');
+  else if (a === 'logout') logOut();
+  else if (a === 'honors') { openOv('honors'); tick(); }
+  else if (a === 'detail') toDetail();
+  else if (a === 'more') { const r = t.getBoundingClientRect(); menu.style.left = Math.min(r.left, innerWidth - 250) + 'px'; menu.style.top = Math.max(12, r.top - 200) + 'px'; menu.classList.toggle('open'); if (menu.classList.contains('open')) menu.querySelector('button').focus(); }
+  else if (a === 'search') openOv('search');
+  else if (a === 'settings') openOv('settings');
+  else if (a === 'close') closeAll();
+  else if (a === 'tab') setMode(v);
+  else if (a === 'copy') { const u = location.href; navigator.clipboard?.writeText(u).then(()=>toast('Link copied'), ()=>toast(`Couldn't copy: use the address bar`)) ?? toast(`Couldn't copy: use the address bar`); }
+  else if (a === 'fs') fullscreen();
+  else if (a === 'top') window.scrollTo({ top:0, behavior: reduce?'auto':'smooth' });
+  else if (a === 'cjump') { e.preventDefault(); $('#c-' + v).scrollIntoView({ behavior: reduce?'auto':'smooth' }); }
+});
+
+/* Keyboard, like a controller */
+document.addEventListener('keydown', e => {
+  if (!boot.hidden && !booted) { if (stage === 'press') { if (!['Shift','Control','Alt','Meta','Tab'].includes(e.key)) { e.preventDefault(); pressStart(); } } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeBoot(); } return; }
+  if (e.key === 'Escape') { closeAll(); return; }
+  if (pmenu.classList.contains('open') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); const its = [...pmenu.querySelectorAll('.it')]; let k = its.indexOf(document.activeElement); k = (k + (e.key === 'ArrowDown' ? 1 : -1) + its.length) % its.length; its[k].focus(); tick(); return; }
+  if ($('.ov.open') || menu.classList.contains('open') || pmenu.classList.contains('open')) return;
+  if (e.target.matches('input,textarea')) return;
+  if (document.body.classList.contains('classic')) return;
+  const atTop = scrollY < 60;
+  if (e.key === '/') { e.preventDefault(); openOv('search'); }
+  else if (atTop && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+    e.preventDefault(); const n = cur + (e.key === 'ArrowRight' ? 1 : -1);
+    if (n >= 0 && n < S.length) { select(n); tick(); row.querySelector('.slot.on .tile').focus({ preventScroll:true }); }
+  }
+  else if (atTop && e.key === 'ArrowDown') { e.preventDefault(); toDetail(); tick(520); }
+  else if (!atTop && e.key === 'ArrowUp' && scrollY < innerHeight * 1.6) { e.preventDefault(); window.scrollTo({ top:0, behavior: reduce?'auto':'smooth' }); tick(520); }
+  else if (atTop && e.key === 'Enter' && (e.target === document.body || e.target.closest('.tile'))) { e.preventDefault(); toDetail(); }
+});
+
+/* Hash routing (old #home links still open About Me) */
+function fromHash() {
+  let h = location.hash.slice(1);
+  if (h === 'home') h = 'about';
+  if (h === 'experience') h = 'work';
+  if (h === 'writing') h = 'substack';
+  if (h === 'classic') { if (!document.body.classList.contains('classic')) setMode('classic'); return; }
+  const i = S.findIndex(s => s.id === h);
+  if (document.body.classList.contains('classic') && (i >= 0 || !h)) { document.body.classList.remove('classic'); $('#tab-home').classList.add('on'); $('#tab-classic').classList.remove('on'); }
+  if (i >= 0 && i !== cur) select(i, { noHash:true });
+}
+addEventListener('hashchange', fromHash);
+
+/* Clock */
+const clock = $('#clock');
+const tickClock = () => clock.textContent = new Date().toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
+tickClock(); const clk = setInterval(tickClock, 15000);
+
+/* Start */
+let start = location.hash.slice(1);
+const alias = { home:'about', experience:'work', writing:'substack' };
+if (alias[start]) start = alias[start];
+const si = S.findIndex(s => s.id === start);
+select(si >= 0 ? si : 0, { noHash:true, instant:true });
+if (start === 'classic') setMode('classic');
+if (!start) { boot.hidden = false; startFx(); } else booted = true;
+}
+</script>
+</body>
+</html>
