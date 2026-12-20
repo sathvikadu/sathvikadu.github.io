@@ -385,6 +385,37 @@ footer button{color:var(--accent);font-weight:600;padding:0}
 .err #errOk{background:#fff;color:#111}
 .err #errOk:focus-visible{box-shadow:0 0 0 3px rgba(255,255,255,.45)}
 </style>
+<style>
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:26px}
+.post{display:flex;flex-direction:column;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--ink);transition:transform .15s,background .15s}
+.post:hover,.post:focus-visible{transform:translateY(-3px);background:#1d2029}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#222}
+.post .pb{padding:18px 20px 20px;display:grid;gap:6px}
+.post .pd{font-size:14px;color:var(--mute)}
+.post h3{margin:0;font-size:21px;font-weight:600;line-height:1.25}
+.post p{margin:0;color:#c8ccd5;font-size:15px;line-height:1.45}
+.subrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.subrow .play{height:48px;min-width:0;font-size:17px}
+.empty{background:var(--panel);border:1px dashed rgba(255,255,255,.22);border-radius:16px;padding:34px 24px;text-align:center;color:#cfd3db;margin-top:26px}
+#ov-post{align-items:start;padding:5vh 12px}
+.reader{width:min(780px,100%);background:#15171d;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.75)}
+.reader .rh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 22px;background:rgba(21,23,29,.96);border-bottom:1px solid var(--line)}
+.reader .rh span{font-size:14px;color:var(--mute);margin-right:auto}
+.reader .rb{padding:clamp(20px,4vw,44px)}
+.reader h1{font-size:clamp(28px,3.4vw,40px);font-weight:600;line-height:1.15;margin:0 0 8px}
+.reader .rs2{font-size:19px;color:#c8ccd5;margin:0 0 6px}
+.reader .rd{font-size:14px;color:var(--mute);margin:0 0 26px}
+.rc{font-size:18px;line-height:1.75;color:#e3e5ea;overflow-wrap:anywhere}
+.rc img{max-width:100%;height:auto;border-radius:10px}
+.rc figure{margin:24px 0}.rc figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.rc h2,.rc h3,.rc h4{line-height:1.25;margin:30px 0 10px}
+.rc blockquote{margin:20px 0;padding:4px 0 4px 18px;border-left:3px solid var(--accent);color:#cfd3db}
+.rc pre{background:#0d0f14;padding:14px;border-radius:10px;overflow-x:auto;font-size:15px}
+.rc hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.reader .rf{display:flex;flex-wrap:wrap;gap:12px;padding:0 clamp(20px,4vw,44px) 34px}
+.reader .rf .play{height:48px;min-width:0;font-size:16px}
+</style>
+<div class="ov" id="ov-post" role="dialog" aria-modal="true" aria-label="Substack post"><article class="reader" id="reader"></article></div>
 <div class="ov" id="ov-err" role="alertdialog" aria-modal="true" aria-labelledby="errT">
   <div class="err" id="errBox"></div>
 </div>
@@ -479,7 +510,11 @@ const PROJ = [
     pts:['A policy proposal, written as a draft Texas bill, for safe AI use in hospitals and physician education, covering every hospital and hospital system in the state','Every hospital adopts an AI usage framework: Plan where AI will be used, Track actual use (including unapproved tools) each quarter, Secure patient data with standardized encryption, Monitor AI-written record fields, and Educate the physicians who use AI','Closes gaps in current Texas law: SB 1188, HB 149 (TRAIGA) and the filed HB 273 require disclosure but not hospital-wide tracking, monitoring or training','Physicians who use AI take an accredited course of about 2 hours that fits inside the 48 CME credits Texas already requires and can count toward ethics credits, so no extra hours','Next: gather feedback from physicians, CME providers and hospital groups, find a legislative sponsor during the 2027 session, and build an ACCME-accredited AI course in spring 2027'] },
   { name:'The CLD Podcast', org:'Founder · Center for Law and Democracy', when:'Sept 2026 – present', tag:'Public policy · media', c:C.policy, ic:'mic',
     nums:[['Founder','of the podcast'],['15+','scholars and judges researched']],
-    pts:[`Founded CLD's podcast, developing its organizational structure, business model, content strategy and branding`,'Designed operational workflows, social media strategy, distribution channels and KPI-tracking frameworks','Researched and evaluated the work of 15+ international professors, constitutional scholars and judges'] }
+    pts:[`Founded CLD's podcast, developing its organizational structure, business model, content strategy and branding`,'Designed operational workflows, social media strategy, distribution channels and KPI-tracking frameworks','Researched and evaluated the work of 15+ international professors, constitutional scholars and judges'] },
+  { name:'Law Law Land, the TULJ Podcast', org:'Creatives Editor · Texas Undergraduate Law Journal', when:'June 2026 – present', tag:'Law · media', c:C.lead, ic:'mic',
+    nums:[['Weekly','episodes and short-form content'],['1,100%+','growth in online engagement']],
+    pts:['Ideate, produce, edit and publish legally focused podcast episodes and short-form content every week','Law Law Land covers legal analysis, campus policy and the legal profession through guest conversations, UT and Austin policy specials and member analysis','Also edit long-form legal research for the print journal, including a piece in the upcoming Fall 2026 edition'],
+    links:[[L.tuljPod,'Listen on Spotify'],[L.tulj,'Visit TULJ']] }
 ];
 const XP = [
   { role:'AI Governance and Policy Fellow', org:'Austin AI Alignment (A3) · Austin, TX', when:'Oct 2026 – present', tag:'AI governance', c:C.ai,
@@ -560,7 +595,7 @@ const S = [
       <h3>Education</h3><div><div class="it"><b>University of Texas at Austin</b><div>Bachelor of Arts, Government · Minor in Economics, Politics and Philosophy</div><div class="m">Expected May 2028 · GPA 3.7</div></div><div class="it"><b>Indiana University, Hutton Honors College</b><div class="m">Sept 2024 – May 2025</div></div></div>
       <h3>Research and projects</h3><div>${PROJ.map(p=>`<div class="it"><b>${p.name}</b><div class="m">${p.org} · ${p.when}</div>${ul(p.pts)}</div>`).join('')}</div>
       <h3>Work experience</h3><div>${WORK.map(x=>`<div class="it"><b>${x.role}</b><div class="m">${x.org} · ${x.when}</div>${ul(x.pts)}</div>`).join('')}</div>
-      <h3>Leadership and involvement</h3><div>${INVOLVE.map(x=>`<div class="it"><b>${x.role}</b><div class="m">${x.org} · ${x.when}</div>${ul(x.pts)}</div>`).join('')}</div>
+      <h3>Leadership and involvement</h3><div>${INVOLVE.map(x=>`<div class="it"><b>${x.role}</b><div class="m">${x.org} · ${x.when}</div>${ul(x.pts)}${x.link?`<div style="display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px">${x.link.map(([u,t])=>ext(u,t,'')).join('')}</div>`:''}</div>`).join('')}</div>
       <h3>Honors</h3><div>${HON.map(([a,b])=>`<div class="it"><b>${a}</b><div class="m">${b}</div></div>`).join('')}</div>
       <h3>Skills</h3><div><div class="tags">${SK.flatMap(s=>s.items).map(i=>`<span>${i}</span>`).join('')}</div></div>
       <h3>Eligibility</h3><div>US citizen; eligible to work in the U.S. with no restrictions</div>
@@ -571,7 +606,7 @@ const S = [
     primary:{ label:'See projects' },
     chips:[['chip','28 LLMs evaluated'],['scale','1,300+ dilemmas']],
     cards: PROJ.map(p=>({ ic:p.ic, k:p.tag, t:p.name, b:p.org, go:'detail' })),
-    body:()=>`<div class="grid">${PROJ.map(p=>`<article class="box" style="--c:${p.c}"><span class="pill">${p.tag}</span><h3>${p.name}</h3><div class="meta">${p.org} · ${p.when}</div><div class="nums">${p.nums.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>${ul(p.pts)}</article>`).join('')}</div>` },
+    body:()=>`<div class="grid">${PROJ.map(p=>`<article class="box" style="--c:${p.c}"><span class="pill">${p.tag}</span><h3>${p.name}</h3><div class="meta">${p.org} · ${p.when}</div><div class="nums">${p.nums.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>${ul(p.pts)}${p.links?`<div style="display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:auto">${p.links.map(([u,t])=>ext(u,t,'')).join('')}</div>`:''}</article>`).join('')}</div>` },
 
   { id:'work', ra:true, name:'Work', tile:'work-t', bg:'work-bg', tc:'t-work', tag:'Experience',
     title:'Work', sub:'My paid roles: public policy at the Center for Law and Democracy, healthcare operations with Dr. Doppalapudi, and teaching STEM, robotics and SAT prep.',
@@ -581,18 +616,11 @@ const S = [
     body:()=>`<div class="tl">${WORK.map(x=>`<div class="tli" style="--c:${x.c}"><div><div class="when">${x.when}</div><span class="pill" style="margin-top:8px">${x.tag}</span></div><div><h3>${x.role}</h3><div class="org">${x.org}</div>${ul(x.pts)}${x.link?`<div style="display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px">${x.link.map(([u,t])=>ext(u,t,'')).join('')}</div>`:''}</div></div>`).join('')}</div>` },
 
   { id:'substack', name:'Substack', tile:'substack-t', bg:'substack', tc:'t-substack', tag:'Writing',
-    title:'Substack', sub:'My writing, published on Substack.',
+    title:'Substack', sub:'My writing, published on Substack. Scroll down to read every post right here.',
     primary:{ label:'Read on Substack', href:()=>L.substack },
     chips:[['pen','Newsletter']],
-    cards:[
-      { ic:'pen', k:'Newsletter', t:'Read and subscribe', b: L.substack ? 'Open Substack' : 'Link coming soon', href: L.substack || null },
-      { ic:'scale', k:'Coming soon', t:'TULJ Fall 2026 print edition', b:'Includes a piece I edited · texasulj.org', href:L.tulj },
-      { ic:'mic', k:'Podcast', t:'Law Law Land', b:'TULJ’s podcast on Spotify', href:L.tuljPod }
-    ],
-    body:()=>`<div class="grid">
-      <article class="box" style="--c:${C.service}"><span class="pill">Newsletter</span><h3>My Substack</h3><p style="color:#cfd3db">Subscribe to get new posts by email.</p>${ext(L.substack,'Read on Substack','Substack link')}</article>
-      <article class="box" style="--c:${C.policy}"><span class="pill">Editing</span><h3>Texas Undergraduate Law Journal</h3><p style="color:#cfd3db">I edit legally focused long-form research for the print journal, including a piece in the upcoming Fall 2026 edition, and produce weekly legal podcast episodes and short-form content.</p><div style="display:flex;flex-wrap:wrap;gap:8px 20px">${ext(L.tulj,'Visit TULJ','')}${ext(L.tuljPod,'Listen to Law Law Land','')}</div></article>
-    </div>` },
+    cards:[],
+    body:()=>substackBody() },
 
   { id:'skills', name:'Skills', tile:'skills-t', bg:'skills', tc:'t-skills', tag:'Skill tree',
     title:'Skills', sub:'AI governance frameworks, policy research, healthcare systems and the tools I build with.',
@@ -609,7 +637,7 @@ const S = [
       { ic:'mail', k:'Email', t:L.email, b:'Say hello about anything', href:`mailto:${L.email}` },
       { ic:'phone', k:'Phone', t:L.phone, b:'Call or text anytime', href:`tel:${L.tel}` },
       { ic:'in', k:'LinkedIn', t:'sathvikadusumilli', b:'Connect and follow along', href:L.linkedin },
-      { ic:'pen', k:'Substack', t:'Read my writing', b: L.substack ? 'Open Substack' : 'Link coming soon', href: L.substack || null }
+      { ic:'pen', k:'Substack', t:'Read my writing', b:'Every post, right on this site', go:'substack' }
     ],
     body:()=>`<p class="lead">I'm always happy to connect, whether you want to collaborate, talk about AI governance, policy or healthcare, swap book recommendations or argue about the Mavericks. Reach out any way you like and I'll get back to you.</p><div class="big">
       <div class="bigrow">${icon('mail')}<div><div class="lbl">Email</div><div class="val">${L.email}</div></div><a class="play end" href="mailto:${L.email}" style="height:46px;min-width:0;font-size:16px">Email</a></div>
@@ -639,6 +667,7 @@ const prim = (s, cls='play') => {
 const cardHtml = c => {
   const inner = `${icon(c.ic)}<div><div class="k">${c.k}</div><div class="t">${c.t}</div><div class="b">${c.b}</div></div>`;
   if (c.href) return `<a class="card" href="${c.href}"${/^(mailto|tel):/.test(c.href)?'':' target="_blank" rel="noopener"'}>${inner}</a>`;
+  if (c.post !== undefined) return `<button class="card" data-act="post" data-v="${c.post}">${inner}</button>`;
   if (c.go) return `<button class="card" data-act="${c.go==='detail'?'detail':'go'}" data-v="${c.go}">${inner}</button>`;
   return `<div class="card">${inner}</div>`;
 };
@@ -663,6 +692,65 @@ function select(i, o = {}) {
   if (!o.noHash && !document.body.classList.contains('classic') && location.hash !== '#' + s.id) location.hash = s.id;
 }
 
+/* Substack: posts come from posts.json, which a GitHub Action refreshes from the Substack feed */
+let POSTS = [], postsLoaded = false;
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '';
+const fmtDate = d => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' }); };
+function substackBody() {
+  const sub = L.substack ? `<div class="subrow"><a class="lnk" href="${esc(L.substack.replace(/\/$/, ''))}/subscribe" target="_blank" rel="noopener">Subscribe for new posts by email ↗</a></div>` : '';
+  const list = POSTS.length
+    ? `<div class="posts">${POSTS.map((p, i) => `<button class="post" data-act="post" data-v="${i}">${safeUrl(p.image) ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ''}<div class="pb"><span class="pd">${esc(fmtDate(p.date))}</span><h3>${esc(p.title)}</h3>${p.subtitle ? `<p>${esc(p.subtitle)}</p>` : ''}</div></button>`).join('')}</div>`
+    : `<div class="empty">${postsLoaded ? 'No posts yet. The first one is on its way.' : 'Loading posts…'}</div>`;
+  return `<p class="lead">Essays and notes, published on Substack. Open any post to read it here, or read it on Substack.</p>${sub}${list}`;
+}
+const OKTAG = new Set('P H1 H2 H3 H4 H5 H6 UL OL LI BLOCKQUOTE A STRONG EM B I U S IMG FIGURE FIGCAPTION BR HR PRE CODE SPAN DIV SUP SUB TABLE THEAD TBODY TR TD TH PICTURE'.split(' '));
+const DROPTAG = new Set('SCRIPT STYLE IFRAME OBJECT EMBED FORM INPUT BUTTON SELECT TEXTAREA SVG MATH LINK META NOSCRIPT VIDEO AUDIO SOURCE'.split(' '));
+function clean(html) {
+  const doc = new DOMParser().parseFromString(`<div>${html || ''}</div>`, 'text/html');
+  const root = doc.body.firstChild;
+  root.querySelectorAll('.subscription-widget-wrap,.subscription-widget,.button-wrapper,.share-dialog,.footnote-anchor-sup').forEach(e => e.remove());
+  const walk = el => {
+    for (const n of [...el.childNodes]) {
+      if (n.nodeType === 8) { n.remove(); continue; }
+      if (n.nodeType !== 1) continue;
+      if (DROPTAG.has(n.tagName)) { n.remove(); continue; }
+      walk(n);
+      if (!OKTAG.has(n.tagName)) { n.replaceWith(...n.childNodes); continue; }
+      for (const at of [...n.attributes]) {
+        const k = at.name.toLowerCase(), v = at.value;
+        const keep = (n.tagName === 'A' && k === 'href' && /^(https?:|mailto:)/i.test(v)) || (n.tagName === 'IMG' && (k === 'alt' || (k === 'src' && /^https:/i.test(v)))) || ((n.tagName === 'TD' || n.tagName === 'TH') && (k === 'colspan' || k === 'rowspan'));
+        if (!keep) n.removeAttribute(at.name);
+      }
+      if (n.tagName === 'A') { n.setAttribute('target', '_blank'); n.setAttribute('rel', 'noopener'); }
+      if (n.tagName === 'IMG') n.setAttribute('loading', 'lazy');
+    }
+  };
+  walk(root);
+  return root.innerHTML;
+}
+function openPost(i) {
+  const p = POSTS[i]; if (!p) return;
+  const link = safeUrl(p.link) || L.substack;
+  $('#reader').innerHTML = `<div class="rh"><span>Substack</span>${link ? `<a class="lnk" href="${esc(link)}" target="_blank" rel="noopener">Open on Substack ↗</a>` : ''}<button class="ib" data-act="close" aria-label="Close post">✕</button></div>
+    <div class="rb">${safeUrl(p.image) ? `<img src="${esc(p.image)}" alt="" style="width:100%;border-radius:12px;margin-bottom:24px">` : ''}<h1>${esc(p.title)}</h1>${p.subtitle ? `<p class="rs2">${esc(p.subtitle)}</p>` : ''}<p class="rd">Sathvik Adusumilli · ${esc(fmtDate(p.date))}</p><div class="rc">${clean(p.html)}</div></div>
+    <div class="rf">${link ? `<a class="play" href="${esc(link)}" target="_blank" rel="noopener">Read on Substack</a>` : ''}${L.substack ? `<a class="play" href="${esc(L.substack.replace(/\/$/, ''))}/subscribe" target="_blank" rel="noopener">Subscribe</a>` : ''}</div>`;
+  closeAll(); const ov = $('#ov-post'); ov.classList.add('open'); ov.scrollTop = 0; ov.querySelector('[data-act=close]').focus(); tick();
+}
+function applyPosts() {
+  const s = S.find(x => x.id === 'substack');
+  s.cards = POSTS.length
+    ? POSTS.slice(0, 6).map((p, i) => ({ ic:'pen', k: fmtDate(p.date) || 'Post', t: p.title, b: p.subtitle || 'Read it here', go:'detail', post:i }))
+    : [{ ic:'pen', k:'Newsletter', t:'Read and subscribe', b: L.substack ? 'Open Substack' : 'First post coming soon', href: L.substack || null }];
+  s.chips = [['pen', POSTS.length ? `${POSTS.length} post${POSTS.length > 1 ? 's' : ''}` : 'Newsletter']];
+  if (S[cur].id === 'substack') select(cur, { noHash:true, instant:true });
+  const cs = $('#c-substack'); if (cs) cs.innerHTML = `<h2>Substack</h2>${substackBody()}`;
+}
+applyPosts();
+fetch('posts.json', { cache:'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
+  if (d) { if (d.url) L.substack = d.url; POSTS = Array.isArray(d.posts) ? d.posts : []; }
+}).catch(() => {}).finally(() => { postsLoaded = true; applyPosts(); });
+
 /* Stat chip details, shown in a console-style dialog */
 const CHIP = {
   about: [
@@ -682,7 +770,7 @@ const CHIP = {
     { t:'$25K+ recovered', code:'HC-025000-1', b:[`As Medicare Liaison and AI-Optimized Accountant at Methodist Rehabilitation Hospital, working with Dr. Doppalapudi, I audited payments across the clinic and worked with Medicare to resolve patient billing discrepancies.`,`That work recovered more than $25,000 in missing revenue. I also used AI alongside industry-standard management software to identify and track center-wide problems, and helped manage the needs of 80+ patients each month.`] }
   ],
   substack: [
-    { t:'My newsletter', code:'WR-000001-1', b:[`My Substack is where I publish essays and notes on the ideas I'm working through.`,`The link is coming soon. In the meantime, you can read more about my legal editing work at the Texas Undergraduate Law Journal.`], act:()=>L.substack?[L.substack,'Open Substack']:[L.tulj,'Visit TULJ'] }
+    { t:'My newsletter', code:'WR-000001-1', b:[`My Substack is where I publish my writing.`,`You can read every post on this page: scroll down in the Substack section, or open a post to read it in full. Subscribe on Substack to get new posts by email.`], act:()=>L.substack?[L.substack,'Open Substack']:null }
   ],
   skills: [
     { t:'5 AI governance standards', code:'AI-000005-1', b:[`These are the frameworks I work with in my AI governance research and capstone:`], list:['NIST AI Risk Management Framework (AI RMF)','ISO/IEC/IEEE 24748-7000, for addressing ethical concerns in system design','ISO/IEC 42001, AI management systems','OECD AI Principles','IEEE 7000'], after:`My capstone, Closing the Gap, builds on this work with a policy proposal for AI governance in Texas hospitals.` }
@@ -889,6 +977,7 @@ document.addEventListener('click', e => {
   else if (a === 'status') toast('Online · Austin, TX');
   else if (a === 'logout') logOut();
   else if (a === 'chip') openChip(+v);
+  else if (a === 'post') openPost(+v);
   else if (a === 'errok') { closeAll(); const c = chips.querySelector(`[data-v="${lastChip}"]`); c && c.focus({ preventScroll:true }); }
   else if (a === 'honors') { openOv('honors'); tick(); }
   else if (a === 'detail') toDetail();
