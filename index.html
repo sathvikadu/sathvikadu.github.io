@@ -313,7 +313,6 @@ footer button{color:var(--accent);font-weight:600;padding:0}
 </style>
 <footer class="band" style="padding-block:28px">
   <span>© 2026 Sathvik Adusumilli · Austin, TX</span>
-  <span>Tile artwork is original illustration made for this site.</span>
   <button data-act="top">Back to top ↑</button>
 </footer>
 
@@ -394,6 +393,10 @@ footer button{color:var(--accent);font-weight:600;padding:0}
 .post .pd{font-size:14px;color:var(--mute)}
 .post h3{margin:0;font-size:21px;font-weight:600;line-height:1.25}
 .post p{margin:0;color:#c8ccd5;font-size:15px;line-height:1.45}
+.stt{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
+.stt img{width:100%;max-width:220px;height:auto;display:block}
+.stt h3{font-size:clamp(26px,3vw,34px);font-style:italic;font-weight:500;color:#ffb8d6;margin:0 0 10px}
+@media(max-width:640px){.stt{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.stt .subrow{justify-content:center}}
 .subrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
 .subrow .play{height:48px;min-width:0;font-size:17px}
 .empty{background:var(--panel);border:1px dashed rgba(255,255,255,.22);border-radius:16px;padding:34px 24px;text-align:center;color:#cfd3db;margin-top:26px}
@@ -472,7 +475,7 @@ const L = {
   linkedin: 'https://www.linkedin.com/in/sathvikadusumilli/',
   tulj: 'https://www.texasulj.org/',
   tuljPod: 'https://open.spotify.com/show/4ifaSO1qEZSLylWmen3uW7',
-  substack: ''   // add the Substack URL here, e.g. https://yourname.substack.com
+  substack: 'https://amilli35.substack.com'
 };
 
 const ICONS = {
@@ -615,10 +618,10 @@ const S = [
     cards: WORK.map(x=>({ ic: x.c===C.health?'pulse':x.c===C.policy?'cols':'star', k:x.when, t:x.role, b:x.org.split(' · ')[0], go:'detail' })),
     body:()=>`<div class="tl">${WORK.map(x=>`<div class="tli" style="--c:${x.c}"><div><div class="when">${x.when}</div><span class="pill" style="margin-top:8px">${x.tag}</span></div><div><h3>${x.role}</h3><div class="org">${x.org}</div>${ul(x.pts)}${x.link?`<div style="display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px">${x.link.map(([u,t])=>ext(u,t,'')).join('')}</div>`:''}</div></div>`).join('')}</div>` },
 
-  { id:'substack', name:'Substack', tile:'substack-t', bg:'substack', tc:'t-substack', tag:'Writing',
-    title:'Substack', sub:'My writing, published on Substack. Scroll down to read every post right here.',
+  { id:'substack', name:'Substack', dname:'Surfing the Tsunami', tile:'substack-t', bg:'substack', tc:'t-substack', tag:'Writing',
+    title:'Surfing the Tsunami', sub:`Learning AI alignment and the AI space from basically zero, so I'm ready for the incoming tidal wave. Scroll down to read every post.`,
     primary:{ label:'Read on Substack', href:()=>L.substack },
-    chips:[['pen','Newsletter']],
+    chips:[['pen','Surfing the Tsunami']],
     cards:[],
     body:()=>substackBody() },
 
@@ -686,7 +689,7 @@ function select(i, o = {}) {
   chips.innerHTML = s.chips.map(([ic,t],k)=>CHIP[s.id]?.[k] ? `<button class="chip" data-act="chip" data-v="${k}" aria-haspopup="dialog">${icon(ic)}${t}</button>` : `<span class="chip">${icon(ic)}${t}</span>`).join('');
   cards.innerHTML = s.cards.map(cardHtml).join('');
   cards.scrollLeft = 0;
-  detail.innerHTML = `<div class="dh"><h2>${s.name}</h2>${s.primary.href ? prim(s) : ''}</div>${s.body()}`;
+  detail.innerHTML = `<div class="dh"><h2>${s.dname || s.name}</h2>${s.primary.href ? prim(s) : ''}</div>${s.body()}`;
   const slot = $('#slot-' + s.id);
   row.scrollTo({ left: Math.max(0, slot.offsetLeft - 60), behavior: reduce || o.instant ? 'auto' : 'smooth' });
   if (!o.noHash && !document.body.classList.contains('classic') && location.hash !== '#' + s.id) location.hash = s.id;
@@ -694,6 +697,7 @@ function select(i, o = {}) {
 
 /* Substack: posts come from posts.json, which a GitHub Action refreshes from the Substack feed */
 let POSTS = [], postsLoaded = false;
+const STT_DESC = `I know enough about AI to know that I don't know shit about AI, and that I need to learn more. Join me on this journey as I learn about AI Alignment and the AI space from basically zero, so that I'm ready for the incoming tidal wave.`;
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '';
 const fmtDate = d => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' }); };
@@ -702,7 +706,7 @@ function substackBody() {
   const list = POSTS.length
     ? `<div class="posts">${POSTS.map((p, i) => `<button class="post" data-act="post" data-v="${i}">${safeUrl(p.image) ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ''}<div class="pb"><span class="pd">${esc(fmtDate(p.date))}</span><h3>${esc(p.title)}</h3>${p.subtitle ? `<p>${esc(p.subtitle)}</p>` : ''}</div></button>`).join('')}</div>`
     : `<div class="empty">${postsLoaded ? 'No posts yet. The first one is on its way.' : 'Loading posts…'}</div>`;
-  return `<p class="lead">Essays and notes, published on Substack. Open any post to read it here, or read it on Substack.</p>${sub}${list}`;
+  return `<div class="stt"><img src="img/stt-logo.jpg" alt="Surfing the Tsunami: Sathvik surfing a giant wave full of AI company logos" style="border-radius:18px"><div><p class="lead">${esc(STT_DESC)}</p>${sub}</div></div>${list}`;
 }
 const OKTAG = new Set('P H1 H2 H3 H4 H5 H6 UL OL LI BLOCKQUOTE A STRONG EM B I U S IMG FIGURE FIGCAPTION BR HR PRE CODE SPAN DIV SUP SUB TABLE THEAD TBODY TR TD TH PICTURE'.split(' '));
 const DROPTAG = new Set('SCRIPT STYLE IFRAME OBJECT EMBED FORM INPUT BUTTON SELECT TEXTAREA SVG MATH LINK META NOSCRIPT VIDEO AUDIO SOURCE'.split(' '));
@@ -732,7 +736,7 @@ function clean(html) {
 function openPost(i) {
   const p = POSTS[i]; if (!p) return;
   const link = safeUrl(p.link) || L.substack;
-  $('#reader').innerHTML = `<div class="rh"><span>Substack</span>${link ? `<a class="lnk" href="${esc(link)}" target="_blank" rel="noopener">Open on Substack ↗</a>` : ''}<button class="ib" data-act="close" aria-label="Close post">✕</button></div>
+  $('#reader').innerHTML = `<div class="rh"><span>Surfing the Tsunami</span>${link ? `<a class="lnk" href="${esc(link)}" target="_blank" rel="noopener">Open on Substack ↗</a>` : ''}<button class="ib" data-act="close" aria-label="Close post">✕</button></div>
     <div class="rb">${safeUrl(p.image) ? `<img src="${esc(p.image)}" alt="" style="width:100%;border-radius:12px;margin-bottom:24px">` : ''}<h1>${esc(p.title)}</h1>${p.subtitle ? `<p class="rs2">${esc(p.subtitle)}</p>` : ''}<p class="rd">Sathvik Adusumilli · ${esc(fmtDate(p.date))}</p><div class="rc">${clean(p.html)}</div></div>
     <div class="rf">${link ? `<a class="play" href="${esc(link)}" target="_blank" rel="noopener">Read on Substack</a>` : ''}${L.substack ? `<a class="play" href="${esc(L.substack.replace(/\/$/, ''))}/subscribe" target="_blank" rel="noopener">Subscribe</a>` : ''}</div>`;
   closeAll(); const ov = $('#ov-post'); ov.classList.add('open'); ov.scrollTop = 0; ov.querySelector('[data-act=close]').focus(); tick();
@@ -742,9 +746,9 @@ function applyPosts() {
   s.cards = POSTS.length
     ? POSTS.slice(0, 6).map((p, i) => ({ ic:'pen', k: fmtDate(p.date) || 'Post', t: p.title, b: p.subtitle || 'Read it here', go:'detail', post:i }))
     : [{ ic:'pen', k:'Newsletter', t:'Read and subscribe', b: L.substack ? 'Open Substack' : 'First post coming soon', href: L.substack || null }];
-  s.chips = [['pen', POSTS.length ? `${POSTS.length} post${POSTS.length > 1 ? 's' : ''}` : 'Newsletter']];
+  s.chips = [['pen', POSTS.length ? `${POSTS.length} post${POSTS.length > 1 ? 's' : ''}` : 'Surfing the Tsunami']];
   if (S[cur].id === 'substack') select(cur, { noHash:true, instant:true });
-  const cs = $('#c-substack'); if (cs) cs.innerHTML = `<h2>Substack</h2>${substackBody()}`;
+  const cs = $('#c-substack'); if (cs) cs.innerHTML = `<h2>Surfing the Tsunami</h2>${substackBody()}`;
 }
 applyPosts();
 fetch('posts.json', { cache:'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
@@ -770,7 +774,7 @@ const CHIP = {
     { t:'$25K+ recovered', code:'HC-025000-1', b:[`As Medicare Liaison and AI-Optimized Accountant at Methodist Rehabilitation Hospital, working with Dr. Doppalapudi, I audited payments across the clinic and worked with Medicare to resolve patient billing discrepancies.`,`That work recovered more than $25,000 in missing revenue. I also used AI alongside industry-standard management software to identify and track center-wide problems, and helped manage the needs of 80+ patients each month.`] }
   ],
   substack: [
-    { t:'My newsletter', code:'WR-000001-1', b:[`My Substack is where I publish my writing.`,`You can read every post on this page: scroll down in the Substack section, or open a post to read it in full. Subscribe on Substack to get new posts by email.`], act:()=>L.substack?[L.substack,'Open Substack']:null }
+    { t:'Surfing the Tsunami', code:'WR-000001-1', b:[`Surfing the Tsunami is my Substack, where I'm learning AI alignment and the AI space from basically zero, so I'm ready for the incoming tidal wave.`,`You can read every post on this page: scroll down in the Substack section, or open a post to read it in full. Subscribe on Substack to get new posts by email.`], act:()=>L.substack?[L.substack,'Open Substack']:null }
   ],
   skills: [
     { t:'5 AI governance standards', code:'AI-000005-1', b:[`These are the frameworks I work with in my AI governance research and capstone:`], list:['NIST AI Risk Management Framework (AI RMF)','ISO/IEC/IEEE 24748-7000, for addressing ethical concerns in system design','ISO/IEC 42001, AI management systems','OECD AI Principles','IEEE 7000'], after:`My capstone, Closing the Gap, builds on this work with a policy proposal for AI governance in Texas hospitals.` }
@@ -795,7 +799,7 @@ $('#honCount').textContent = HON.length;
 
 /* Classic view */
 $('#cNav').innerHTML = S.map(s=>`<a href="#c-${s.id}" data-act="cjump" data-v="${s.id}">${s.name}</a>`).join('');
-$('#cBody').innerHTML = S.map(s=>`<section class="cSec" id="c-${s.id}"><h2>${s.id==='about'?`Hi, I'm Sathvik.`:s.name}</h2>${s.body()}</section>`).join('');
+$('#cBody').innerHTML = S.map(s=>`<section class="cSec" id="c-${s.id}"><h2>${s.id==='about'?`Hi, I'm Sathvik.`:(s.dname || s.name)}</h2>${s.body()}</section>`).join('');
 
 function setMode(m) {
   const c = m === 'classic';
