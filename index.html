@@ -40,7 +40,7 @@ html{scroll-padding-top:24px}
 .bst.bhide{opacity:0;pointer-events:none}
 .psbg .glow{position:absolute;left:6%;top:-16%;width:36%;height:38%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,232,215,.34),rgba(255,232,215,0));filter:blur(10px);opacity:0;animation:bfade 3s ease .6s forwards}
 #press .prompt,#rotate .prompt{position:absolute;top:19.5%;left:0;right:0;font-size:clamp(16px,1.45vw,21px);font-weight:300;color:#f2f2f2;padding:0 16px;margin:0;opacity:0;animation:bfade 1s ease 1.9s forwards}
-.emb{position:relative;width:clamp(118px,10.6vw,152px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 0 14px 2px rgba(255,255,255,.55),inset 0 0 12px rgba(255,255,255,.3);opacity:0;animation:bfade 1.1s ease 1.4s forwards,breathe 2.6s ease-in-out 2.5s infinite}
+.emb{position:relative;width:clamp(128px,11.8vw,172px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 0 14px 2px rgba(255,255,255,.55),inset 0 0 12px rgba(255,255,255,.3);opacity:0;animation:bfade 1.1s ease 1.4s forwards,breathe 2.6s ease-in-out 2.5s infinite}
 .emb::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,0) 78%,rgba(255,255,255,.12) 88%,rgba(255,255,255,0) 100%)}
 .emb b{width:53%;aspect-ratio:1;border-radius:50%;background:#fff;color:#1d1f26;display:grid;place-items:center;font-size:clamp(22px,2.05vw,30px);font-weight:700;padding-top:4px}
 .emb i{position:absolute;inset:-3px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);opacity:0;animation:ripple 2.6s ease-out 2.5s infinite}
@@ -48,6 +48,9 @@ html{scroll-padding-top:24px}
 @keyframes ripple{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.45);opacity:0}}
 #press.hit .emb{animation:hit .65s ease-out forwards}
 #press.hit .emb b{box-shadow:0 0 70px 24px rgba(255,255,255,.9)}
+.emb b.sa{width:70%;aspect-ratio:auto;background:none;border-radius:0;padding:0 0 3%;color:#fff;filter:drop-shadow(0 0 5px rgba(255,255,255,.5))}
+.emb b.sa svg{display:block;width:100%;height:auto}
+#press.hit .emb b.sa{box-shadow:none;filter:drop-shadow(0 0 16px #fff) drop-shadow(0 0 34px rgba(255,255,255,.8))}
 @keyframes hit{0%{opacity:1}100%{opacity:1;transform:scale(1.12);box-shadow:0 0 90px 34px rgba(255,255,255,.75)}}
 #users .who{font-size:clamp(18px,2vw,24px);font-weight:300;color:#d9dce3;margin:0 0 30px}
 #users .user{display:grid;justify-items:center;gap:14px;padding:18px 28px;border-radius:20px}
@@ -60,7 +63,7 @@ html{scroll-padding-top:24px}
   <canvas id="fx" aria-hidden="true"></canvas>
   <div class="bst" id="press" role="button" tabindex="0" aria-label="Start">
     <p class="prompt" id="prompt">Press any key or click to start.</p>
-    <div class="emb"><i></i><i></i><b>SA</b></div>
+    <div class="emb"><i></i><i></i><b class="sa"><svg viewBox="0 5 160 130" role="img" aria-label="SA"><defs><mask id="saS" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="134"><rect width="160" height="134" fill="#fff"/><path d="M80.0 81.0 L80.0 63.0 L69.7 54.0" fill="none" stroke="#000" stroke-width="3.2" stroke-linejoin="miter"/><path d="M90.3 54.0 L80.0 45.0 L80.0 27.0" fill="none" stroke="#000" stroke-width="3.2" stroke-linejoin="miter"/><polygon points="54.7,122.2 106.6,118.1 94.7,109.5 68.0,111.6" fill="#000" stroke="#000" stroke-width="6.4" stroke-linejoin="miter"/></mask><mask id="saA" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="134"><rect width="160" height="134" fill="#fff"/><polygon points="80.0,99.0 100.7,81.0 100.7,63.0 90.3,54.0 100.7,45.0 100.7,27.0 80.0,9.0 59.3,27.0 59.3,45.0 69.7,54.0 59.3,63.0 59.3,81.0" fill="#000" stroke="#000" stroke-width="6.4" stroke-linejoin="miter"/><polygon points="54.7,122.2 106.6,118.1 94.7,109.5 68.0,111.6" fill="#000" stroke="#000" stroke-width="5.120000000000001" stroke-linejoin="miter"/></mask></defs><g fill="currentColor"><polygon points="80.0,99.0 100.7,81.0 100.7,63.0 90.3,54.0 100.7,45.0 100.7,27.0 80.0,9.0 59.3,27.0 59.3,45.0 69.7,54.0 59.3,63.0 59.3,81.0" mask="url(#saS)"/><polygon points="4.0,136.0 84.0,72.0 156.0,124.0 125.6,126.4 82.2,98.7 34.4,133.6" mask="url(#saA)"/><polygon points="54.7,122.2 106.6,118.1 94.7,109.5 68.0,111.6"/></g></svg> </b></div>
   </div>
   <div class="bst bhide" id="users">
     <div>
