@@ -17,7 +17,7 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Fetch posts from Substack
         run: python3 .github/scripts/substack.py
       - name: Save posts.json if it changed

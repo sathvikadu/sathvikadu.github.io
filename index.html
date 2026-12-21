@@ -697,7 +697,7 @@ function select(i, o = {}) {
 
 /* Substack: posts come from posts.json, which a GitHub Action refreshes from the Substack feed */
 let POSTS = [], postsLoaded = false;
-const STT_DESC = `I know enough about AI to know that I don't know shit about AI, and that I need to learn more. Join me on this journey as I learn about AI Alignment and the AI space from basically zero, so that I'm ready for the incoming tidal wave.`;
+const STT_DESC = `I know enough about AI to know that I don't know shit about AI, and that I need to learn more. Documenting my journey as I learn about AI Alignment and the AI space from basically zero, so that I'm ready for the incoming tidal wave.`;
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '';
 const fmtDate = d => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString(undefined, { year:'numeric', month:'long', day:'numeric' }); };
